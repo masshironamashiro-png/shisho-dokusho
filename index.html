@@ -31,6 +31,17 @@
       overflow-x: hidden;
     }
 
+    ruby rt {
+      font-size: 0.56em;
+      font-weight: 700;
+      opacity: 0.9;
+      letter-spacing: 0;
+    }
+
+    body.no-ruby rt {
+      display: none;
+    }
+
     .app-shell {
       max-width: 540px;
       margin: 0 auto;
@@ -38,7 +49,6 @@
       position: relative;
     }
 
-    /* 1枚絵ノベルステージ */
     .novel-scene {
       position: relative;
       width: 100%;
@@ -89,7 +99,6 @@
       transform: translateY(-1px);
     }
 
-    /* 本棚（シェルフ）デザイン */
     .wooden-cabinet {
       background: linear-gradient(180deg, #2D1C10 0%, #1E120A 100%);
       border: 2px solid #8C6A43;
@@ -146,7 +155,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 世界観に馴染む「古びた羊皮紙・書庫カード」デザイン */
     .antique-frame {
       background: linear-gradient(160deg, #2A1B11 0%, #19100A 100%);
       border: 1.5px solid rgba(243, 201, 123, 0.45);
@@ -190,23 +198,31 @@
 <body>
   <div class="app-shell">
     <!-- 上部ミニステータスバー -->
-    <header class="sticky top-0 z-20 px-4 pt-2.5 pb-2 bg-[#0E0A07]/85 backdrop-blur-md border-b border-white/10">
+    <header class="sticky top-0 z-20 px-3.5 pt-2.5 pb-2 bg-[#0E0A07]/85 backdrop-blur-md border-b border-white/10">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm">🕯️</span>
-            <h1 class="text-sm font-black tracking-wider text-[#FFE7AD] truncate">ひみつの図書室</h1>
-            <span id="headerRankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-[#F3C97B] border border-[#F3C97B]/30 whitespace-nowrap">見習い読書家</span>
+            <h1 class="text-sm font-black tracking-wider text-[#FFE7AD] truncate"><ruby>秘密<rt>ひみつ</rt></ruby>の<ruby>図書室<rt>としょしつ</rt></ruby></h1>
+            <span id="headerRankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-[#F3C97B] border border-[#F3C97B]/30 whitespace-nowrap"><ruby>見習<rt>みなら</rt></ruby>い<ruby>読書家<rt>どくしょか</rt></ruby></span>
           </div>
-          <p id="locationSubLabel" class="text-[10px] text-[#CBB89D] truncate">場所：図書室 秘密の閲覧席</p>
+          <p id="locationSubLabel" class="text-[10px] text-[#CBB89D] truncate"><ruby>場所<rt>ばしょ</rt></ruby>：<ruby>図書室<rt>としょしつ</rt></ruby> <ruby>秘密<rt>ひみつ</rt></ruby>の<ruby>閲覧席<rt>えつらんせき</rt></ruby></p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="toggleRubyBtn"
+            class="px-2 py-1 rounded-xl border border-[#F3C97B]/35 bg-white/5 text-[10px] font-bold text-[#FFE7AD] hover:bg-white/10 transition"
+            title="ふりがなの 表示・非表示を 切り替えます"
+          >
+            ルビ：ON
+          </button>
           <div class="bg-white/5 px-2.5 py-1 rounded-xl border border-[#F3C97B]/30 text-center">
             <div class="text-[9px] text-[#CBB89D] leading-none">しおりpt</div>
             <div id="headerPoints" class="text-xs font-black text-[#FFD27D] mt-0.5">0 pt</div>
           </div>
           <div class="bg-white/5 px-2.5 py-1 rounded-xl border border-[#549C89]/40 text-center">
-            <div class="text-[9px] text-[#BCE6DA] leading-none">よんだ本</div>
+            <div class="text-[9px] text-[#BCE6DA] leading-none">よんだ<ruby>本<rt>ほん</rt></ruby></div>
             <div id="headerBookCount" class="text-xs font-black text-white mt-0.5">0 さつ</div>
           </div>
         </div>
@@ -222,14 +238,14 @@
         <div class="novel-scene">
           <div class="relative z-10 flex items-center justify-between px-3.5 pt-3">
             <span id="stageMoodTag" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#FFE7AD] border border-[#F3C97B]/35 backdrop-blur-sm">
-              🕯️ 司書が あなたを 待っています
+              🕯️ <ruby>司書<rt>ししょ</rt></ruby>が あなたを <ruby>待<rt>ま</rt></ruby>っています
             </span>
             <button
               type="button"
               id="restartConversationBtn"
               class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#E6D6BE] border border-white/15 hover:border-[#F3C97B]"
             >
-              最初から話す
+              <ruby>最初<rt>さいしょ</rt></ruby>から<ruby>話<rt>はな</rt></ruby>す
             </button>
           </div>
 
@@ -252,7 +268,7 @@
                 おすみ
               </span>
               <span id="stepProgressBadge" class="text-[11px] font-bold text-[#D9C3A3]">
-                1 / 5 本のタイトル
+                1 / 5 <ruby>本<rt>ほん</rt></ruby>のタイトル
               </span>
             </div>
 
@@ -269,21 +285,36 @@
         </div>
       </section>
 
-      <!-- ==================== 2. マイ本棚画面（蔵書棚シェルフ＋羊皮紙カード） ==================== -->
+      <!-- ==================== 2. マイ本棚画面（蔵書棚シェルフ＋並び替え＋羊皮紙カード） ==================== -->
       <section id="viewBookshelf" class="hidden space-y-3">
         <div class="wooden-cabinet p-3 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h2 class="font-black text-sm text-[#FFE7AD] flex items-center gap-1.5">
               <span>📚</span>
-              <span>あなたの蔵書棚</span>
+              <span>あなたの<ruby>蔵書棚<rt>ぞうしょだな</rt></ruby></span>
             </h2>
             <button
               type="button"
               id="openExportModalBtn"
               class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#223932] text-[#C8EFE3] border border-[#549C89] hover:bg-[#2B4940] transition whitespace-nowrap"
             >
-              📤 引き継ぎ書き出し
+              📤 <ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>し
             </button>
+          </div>
+
+          <!-- 並び替えバー -->
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+            <span class="text-[10px] font-bold text-[#CBB89D] shrink-0"><ruby>並<rt>なら</rt></ruby>び<ruby>替<rt>か</rt></ruby>え</span>
+            <select
+              id="shelfSortSelect"
+              class="px-2.5 py-1 rounded-lg bg-[#160E09] text-[#FFE7AD] border border-[#8C6A43] text-[11px] font-bold focus:outline-none"
+            >
+              <option value="newest">あたらしい<ruby>順<rt>じゅん</rt></ruby></option>
+              <option value="oldest">ふるい<ruby>順<rt>じゅん</rt></ruby></option>
+              <option value="pinned">しおり（お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>り）<ruby>優先<rt>ゆうせん</rt></ruby></option>
+              <option value="genre">ジャンル<ruby>順<rt>じゅん</rt></ruby></option>
+              <option value="emotion"><ruby>気持<rt>きも</rt></ruby>ち<ruby>順<rt>じゅん</rt></ruby></option>
+            </select>
           </div>
 
           <div>
@@ -292,61 +323,68 @@
           </div>
 
           <div class="pt-1.5 border-t border-white/10">
-            <div class="text-[10px] font-bold text-[#CBB89D] mb-1">気持ちで しぼる</div>
+            <div class="text-[10px] font-bold text-[#CBB89D] mb-1"><ruby>気持<rt>きも</rt></ruby>ちで しぼる</div>
             <div id="shelfEmotionFilter" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
         </div>
 
         <div id="bookshelfShelvesArea" class="wooden-cabinet overflow-hidden space-y-0"></div>
 
-        <!-- 選んだ本の詳細＆感想文カード（古びた羊皮紙） -->
         <div id="selectedBookDetailCard" class="hidden antique-frame animate-in"></div>
 
         <div id="shelfEmptyState" class="hidden wooden-cabinet p-8 text-center space-y-3">
           <div class="text-4xl">🕯️</div>
-          <div class="font-bold text-sm text-[#FFE7AD]">まだ 本棚に 本が ならんでいません</div>
+          <div class="font-bold text-sm text-[#FFE7AD]">まだ <ruby>本棚<rt>ほんだな</rt></ruby>に <ruby>本<rt>ほん</rt></ruby>が ならんでいません</div>
           <p class="text-xs text-[#CBB89D] leading-relaxed">
-            「司書と話す」から 読んだ本をお話しすると、<br />
-            この棚に あなたの本が 飾られていきます！
+            「<ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す」から よんだ<ruby>本<rt>ほん</rt></ruby>をお<ruby>話<rt>はな</rt></ruby>しすると、<br />
+            この<ruby>棚<rt>たな</rt></ruby>に あなたの<ruby>本<rt>ほん</rt></ruby>が <ruby>飾<rt>かざ</rt></ruby>られていきます！
           </p>
           <button
             type="button"
             id="goRecordFromShelfBtn"
             class="px-5 py-2.5 rounded-xl bg-[#3B826E] text-white font-bold text-xs shadow-[0_3px_0_#1E493D]"
           >
-            司書に会いに行く
+            <ruby>司書<rt>ししょ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いに<ruby>行<rt>い</rt></ruby>く
           </button>
         </div>
       </section>
 
-      <!-- ==================== 3. オリジナル司書カスタム画面（羊皮紙＆模様替え書庫） ==================== -->
+      <!-- ==================== 3. 全司書着せ替え＆模様替え画面 ==================== -->
       <section id="viewCustom" class="hidden space-y-3">
         <div class="antique-frame">
           <div class="antique-parchment p-4 space-y-4">
             <div class="flex items-center justify-between border-b border-[#8C6A43]/40 pb-2">
               <div>
                 <div class="text-[10px] font-bold text-[#6E4E2E] tracking-wider">SECRET ARCHIVE CUSTOMIZER</div>
-                <h2 class="font-black text-base text-[#2B1D12]">🕯️ 司書＆図書室の模様替え</h2>
+                <h2 class="font-black text-base text-[#2B1D12]">🕯️ <ruby>司書<rt>ししょ</rt></ruby>の<ruby>着<rt>き</rt></ruby>せ<ruby>替<rt>か</rt></ruby>え＆<ruby>模様替<rt>もようが</rt></ruby>え</h2>
               </div>
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#2A1B11] text-[#FFE7AD] border border-[#F3C97B]/50">
                 しおり：<span id="customPointDisplay">0</span> pt
               </span>
             </div>
 
-            <!-- 司書プロフィール＆セリフ欄 -->
+            <!-- どの司書をコーディネートするか選ぶ -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-black text-[#2B1D12]">🎭 コーディネートする<ruby>司書<rt>ししょ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</div>
+              <div id="wardrobeTargetBar" class="grid grid-cols-4 gap-1.5"></div>
+            </div>
+
+            <!-- 選んだ司書のプレビュー＆設定 -->
             <div class="parchment-inset p-3 space-y-2.5">
               <div class="flex items-center gap-3">
                 <div id="customPreviewAvatar" class="relative w-16 h-16 rounded-xl bg-[#18100A] border-2 border-[#B87B28] flex items-center justify-center text-3xl shrink-0 overflow-hidden"></div>
                 <div class="min-w-0 flex-1 space-y-1">
-                  <label for="customNameInput" class="block text-[10px] font-bold text-[#5C3F24]">司書のなまえ</label>
-                  <input
-                    type="text"
-                    id="customNameInput"
-                    maxlength="14"
-                    placeholder="例：ポチ、ロボ助"
-                    class="w-full px-2.5 py-1 rounded-lg border border-[#8C6A43] bg-[#F7EEDB] text-sm font-black text-[#2B1D12] focus:outline-none focus:border-[#2F6F5E]"
-                  />
-                  <div class="text-[11px] font-bold text-[#5C3F24]" id="customSummaryTags">性格：熱血 ／ 語尾：〜ロボ！</div>
+                  <div id="wardrobeTargetTitle" class="text-xs font-black text-[#2B1D12]">おすみ</div>
+                  <div id="customNameInputWrap" class="hidden">
+                    <input
+                      type="text"
+                      id="customNameInput"
+                      maxlength="14"
+                      placeholder="オリジナル司書のなまえ"
+                      class="w-full px-2.5 py-1 rounded-lg border border-[#8C6A43] bg-[#F7EEDB] text-xs font-black text-[#2B1D12] focus:outline-none focus:border-[#2F6F5E]"
+                    />
+                  </div>
+                  <div class="text-[11px] font-bold text-[#5C3F24]" id="customSummaryTags"></div>
                 </div>
               </div>
 
@@ -357,57 +395,57 @@
                 id="useCustomLibrarianBtn"
                 class="w-full py-2.5 rounded-xl bg-[#2F6F5E] text-white font-bold text-xs shadow-[0_3px_0_#1D4A3E] active:translate-y-0.5 transition"
               >
-                ✨ この司書と 図書室で話す
+                ✨ この<ruby>司書<rt>ししょ</rt></ruby>と <ruby>図書室<rt>としょしつ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>す
               </button>
             </div>
 
-            <!-- 自作イラスト -->
-            <div class="space-y-2 pt-1">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-[#2B1D12]">🎨 司書のすがた絵（自作イラスト・写真）</span>
-                <span class="text-[10px] font-bold text-[#1F4E42] bg-[#2F6F5E]/15 px-2 py-0.5 rounded-full">無料</span>
+            <!-- 選んだ司書の着せ替え＆小物 -->
+            <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
+              <div class="text-xs font-black text-[#2B1D12]">👑 <ruby>着<rt>き</rt></ruby>せ<ruby>替<rt>か</rt></ruby>え＆<ruby>小物<rt>こもの</rt></ruby>（しおりptで<ruby>解放<rt>かいほう</rt></ruby>）</div>
+              <div id="customAccessoryGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <!-- オリジナル司書のみ：自作イラスト・性格・語尾 -->
+            <div id="customOnlyOptionsWrap" class="hidden space-y-3 pt-2 border-t border-[#8C6A43]/35">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black text-[#2B1D12]">🎨 <ruby>自作<rt>じさく</rt></ruby>イラスト・<ruby>写真<rt>しゃしん</rt></ruby></span>
+                  <span class="text-[10px] font-bold text-[#1F4E42] bg-[#2F6F5E]/15 px-2 py-0.5 rounded-full"><ruby>無料<rt>むりょう</rt></ruby></span>
+                </div>
+                <input type="file" id="customImageInput" accept="image/*" class="hidden" />
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    id="uploadCustomImageBtn"
+                    class="flex-1 py-2 px-3 rounded-xl bg-[#2A1B11] text-[#FFE7AD] border border-[#B87B28] text-xs font-bold"
+                  >
+                    🖼️ <ruby>画像<rt>がぞう</rt></ruby>をえらぶ
+                  </button>
+                  <button
+                    type="button"
+                    id="resetCustomImageBtn"
+                    class="py-2 px-3 rounded-xl bg-[#B89D72] text-[#2B1D12] text-xs font-bold"
+                  >
+                    ドット<ruby>絵<rt>え</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>す
+                  </button>
+                </div>
               </div>
-              <input type="file" id="customImageInput" accept="image/*" class="hidden" />
-              <div class="flex gap-2">
-                <button
-                  type="button"
-                  id="uploadCustomImageBtn"
-                  class="flex-1 py-2 px-3 rounded-xl bg-[#2A1B11] text-[#FFE7AD] border border-[#B87B28] text-xs font-bold"
-                >
-                  🖼️ 画像をえらぶ
-                </button>
-                <button
-                  type="button"
-                  id="resetCustomImageBtn"
-                  class="py-2 px-3 rounded-xl bg-[#B89D72] text-[#2B1D12] text-xs font-bold"
-                >
-                  ドット絵に戻す
-                </button>
+
+              <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
+                <div class="text-xs font-black text-[#2B1D12]"><ruby>司書<rt>ししょ</rt></ruby>の<ruby>性格<rt>せいかく</rt></ruby></div>
+                <div id="customPersonalityGrid" class="grid grid-cols-2 gap-2"></div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
+                <div class="text-xs font-black text-[#2B1D12]"><ruby>口癖<rt>くちぐせ</rt></ruby>・<ruby>語尾<rt>ごび</rt></ruby></div>
+                <div id="customEndingGrid" class="grid grid-cols-3 gap-1.5"></div>
               </div>
             </div>
 
             <!-- 図書室の背景アイテム -->
             <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
-              <div class="text-xs font-black text-[#2B1D12]">🏛️ 書庫の背景アイテム（1枚絵の書棚に飾られるよ！）</div>
+              <div class="text-xs font-black text-[#2B1D12]">🏛️ <ruby>書庫<rt>しょこ</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>アイテム（1<ruby>枚絵<rt>まいえ</rt></ruby>に<ruby>飾<rt>かざ</rt></ruby>られるよ！）</div>
               <div id="customDecorGrid" class="grid grid-cols-2 gap-2"></div>
-            </div>
-
-            <!-- 着せ替えパーツ -->
-            <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
-              <div class="text-xs font-black text-[#2B1D12]">👑 司書の着せ替えアイテム</div>
-              <div id="customAccessoryGrid" class="grid grid-cols-2 gap-2"></div>
-            </div>
-
-            <!-- 性格パーツ -->
-            <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
-              <div class="text-xs font-black text-[#2B1D12]">💬 司書の性格</div>
-              <div id="customPersonalityGrid" class="grid grid-cols-2 gap-2"></div>
-            </div>
-
-            <!-- 口癖・語尾パーツ -->
-            <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
-              <div class="text-xs font-black text-[#2B1D12]">🐾 口癖・語尾</div>
-              <div id="customEndingGrid" class="grid grid-cols-3 gap-1.5"></div>
             </div>
           </div>
         </div>
@@ -423,7 +461,7 @@
           class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#223932] text-[#C8EFE3] border border-[#549C89] transition"
         >
           <span class="text-base leading-none mb-0.5">🕯️</span>
-          <span>司書と話す</span>
+          <span><ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す</span>
         </button>
         <button
           type="button"
@@ -431,7 +469,7 @@
           class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#1C140E] text-[#CBB89D] border border-transparent transition"
         >
           <span class="text-base leading-none mb-0.5">📚</span>
-          <span>マイ本棚</span>
+          <span>マイ<ruby>本棚<rt>ほんだな</rt></ruby></span>
         </button>
         <button
           type="button"
@@ -439,7 +477,7 @@
           class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#1C140E] text-[#CBB89D] border border-transparent transition"
         >
           <span class="text-base leading-none mb-0.5">🏛️</span>
-          <span>模様替え</span>
+          <span><ruby>模様替<rt>もようが</rt></ruby>え</span>
         </button>
       </div>
     </nav>
@@ -449,7 +487,7 @@
   <div id="modalBackdrop" class="hidden fixed inset-0 z-40 bg-black/75 flex items-center justify-center p-4 text-[#2B1D12]">
     <div class="antique-parchment border-2 border-[#B87B28] rounded-2xl max-w-[480px] w-full p-4 space-y-3 shadow-2xl max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-[#8C6A43]/40 pb-2">
-        <h3 id="modalTitle" class="font-black text-base text-[#2B1D12]">感想文の下書き</h3>
+        <h3 id="modalTitle" class="font-black text-base text-[#2B1D12]"><ruby>感想文<rt>かんそうぶん</rt></ruby>の<ruby>下書<rt>したが</rt></ruby>き</h3>
         <button type="button" id="closeModalBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#2A1B11] text-[#FFE7AD]">とじる</button>
       </div>
       <div id="modalDescription" class="text-xs text-[#5C3F24] leading-relaxed"></div>
@@ -472,7 +510,7 @@
           id="modalDownloadBtn"
           class="hidden py-2.5 px-4 rounded-xl bg-[#B87B28] text-white font-bold text-sm shadow-[0_3px_0_#7D5114]"
         >
-          💾 保存
+          💾 <ruby>保存<rt>ほぞん</rt></ruby>
         </button>
       </div>
     </div>
@@ -482,14 +520,14 @@
   <div id="scannerModal" class="hidden fixed inset-0 z-40 bg-black/80 flex items-center justify-center p-4">
     <div class="bg-[#1F1610] border-2 border-[#8C6A43] rounded-2xl max-w-[440px] w-full p-4 space-y-3 text-[#FBF6EC]">
       <div class="flex items-center justify-between">
-        <h3 class="font-black text-sm text-[#FFE3A3]">📷 本のバーコード（978〜）をうつしてね</h3>
+        <h3 class="font-black text-sm text-[#FFE3A3]">📷 <ruby>本<rt>ほん</rt></ruby>のバーコード（978〜）をうつしてね</h3>
         <button type="button" id="closeScannerBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#3A281A]">やめる</button>
       </div>
       <div class="relative rounded-xl overflow-hidden bg-black aspect-video flex items-center justify-center">
         <video id="scannerVideo" class="w-full h-full object-cover" playsinline muted></video>
         <div class="absolute inset-x-8 top-1/2 -translate-y-1/2 h-16 border-2 border-[#FFD27D] rounded-lg pointer-events-none"></div>
       </div>
-      <p id="scannerStatus" class="text-xs text-center text-[#CBB89D]">カメラを準備しています…</p>
+      <p id="scannerStatus" class="text-xs text-center text-[#CBB89D]">カメラを<ruby>準備<rt>じゅんび</rt></ruby>しています…</p>
     </div>
   </div>
 
@@ -503,7 +541,8 @@
     const GENRES = [
       {
         id: 'story',
-        label: 'ものがたり・冒険',
+        label: 'ものがたり・<ruby>冒険<rt>ぼうけん</rt></ruby>',
+        plainLabel: 'ものがたり・冒険',
         emoji: '🏰',
         spineColor: 'linear-gradient(180deg, #8A3329 0%, #591D16 100%)',
         nextHint: '別の主人公の視点や、物語の続きを想像してみるのも楽しいよ！',
@@ -512,7 +551,8 @@
       },
       {
         id: 'fantasy',
-        label: 'ふしぎ・SF・魔法',
+        label: 'ふしぎ・SF・<ruby>魔法<rt>まほう</rt></ruby>',
+        plainLabel: 'ふしぎ・SF・魔法',
         emoji: '🪄',
         spineColor: 'linear-gradient(180deg, #4B367C 0%, #2D1E52 100%)',
         nextHint: '「もし自分もその世界に行けたら」と地図を描いてみるのもおすすめ！',
@@ -521,7 +561,8 @@
       },
       {
         id: 'science',
-        label: 'いきもの・科学・図鑑',
+        label: 'いきもの・<ruby>科学<rt>かがく</rt></ruby>・<ruby>図鑑<rt>ずかん</rt></ruby>',
+        plainLabel: 'いきもの・科学・図鑑',
         emoji: '🔬',
         spineColor: 'linear-gradient(180deg, #2B6958 0%, #194237 100%)',
         nextHint: '外に出て本物の生き物や空を観察すると、さらに面白さが広がるよ！',
@@ -530,7 +571,8 @@
       },
       {
         id: 'history',
-        label: '歴史・伝記・社会',
+        label: '<ruby>歴史<rt>れきし</rt></ruby>・<ruby>伝記<rt>でんき</rt></ruby>・<ruby>社会<rt>しゃかい</rt></ruby>',
+        plainLabel: '歴史・伝記・社会',
         emoji: '📜',
         spineColor: 'linear-gradient(180deg, #8F5B24 0%, #5C3812 100%)',
         nextHint: 'その時代の年表や別の人物の物語とつなげてみると、新しい気づきがあるよ！',
@@ -540,6 +582,7 @@
       {
         id: 'life',
         label: 'くらし・スポーツ・その他',
+        plainLabel: 'くらし・スポーツ・その他',
         emoji: '⚽',
         spineColor: 'linear-gradient(180deg, #2F557D 0%, #1B344F 100%)',
         nextHint: '今日からひとつだけ試してみるだけで、毎日の見え方が変わるかも！',
@@ -550,10 +593,10 @@
 
     const EMOTIONS = [
       { id: 'dokidoki', label: 'ドキドキ・ワクワク', emoji: '💓' },
-      { id: 'laugh', label: 'わらった・楽しい', emoji: '😆' },
-      { id: 'moved', label: 'じーん・感動した', emoji: '🥹' },
-      { id: 'discover', label: 'なるほど！大発見', emoji: '💡' },
-      { id: 'think', label: '考えさせられた', emoji: '🤔' }
+      { id: 'laugh', label: 'わらった・<ruby>楽<rt>たの</rt></ruby>しい', plainLabel: 'わらった・楽しい', emoji: '😆' },
+      { id: 'moved', label: 'じーん・<ruby>感動<rt>かんどう</rt></ruby>した', plainLabel: 'じーん・感動した', emoji: '🥹' },
+      { id: 'discover', label: 'なるほど！<ruby>大発見<rt>だいはっけん</rt></ruby>', plainLabel: 'なるほど！大発見', emoji: '💡' },
+      { id: 'think', label: '<ruby>考<rt>かんが</rt></ruby>えさせられた', plainLabel: '考えさせられた', emoji: '🤔' }
     ];
 
     const Q1_CHIPS = [
@@ -570,6 +613,39 @@
       '毎日の生活の中で学んだことを活かしてみたい'
     ];
 
+    // 司書ごとの着せ替え・小物カタログ
+    const LIBRARIAN_WARDROBE = {
+      osumi: [
+        { id: 'osumi_default', label: 'いつもの執事姿', icon: '🎩', cost: 0 },
+        { id: 'osumi_bowtie', label: '真紅の蝶ネクタイ', icon: '🎀', cost: 10 },
+        { id: 'osumi_watch', label: '金の懐中時計', icon: '🕰️', cost: 20 },
+        { id: 'osumi_star', label: '星のかけら小物', icon: '✨', cost: 30 }
+      ],
+      minerva: [
+        { id: 'minerva_default', label: 'いつもの知恵姿', icon: '🔮', cost: 0 },
+        { id: 'minerva_glasses', label: '丸メガネ', icon: '👓', cost: 10 },
+        { id: 'minerva_quill', label: '羽根ペン小物', icon: '🪶', cost: 20 },
+        { id: 'minerva_tome', label: '光る古書小物', icon: '📕', cost: 30 }
+      ],
+      mashiro: [
+        { id: 'mashiro_default', label: 'いつもの白うさぎ', icon: '✨', cost: 0 },
+        { id: 'mashiro_flower', label: '春の花かざり', icon: '🌸', cost: 10 },
+        { id: 'mashiro_bell', label: '銀のすず小物', icon: '🔔', cost: 20 },
+        { id: 'mashiro_bird', label: '小鳥のともだち', icon: '🐦', cost: 30 }
+      ],
+      custom: [
+        { id: 'robo_default', label: '初期ロボボディ', icon: '🤖', badge: '', cost: 0 },
+        { id: 'ribbon', label: 'おしゃれリボン', icon: '🤖', badge: '🎀', cost: 0 },
+        { id: 'glasses', label: 'ものしりメガネ', icon: '🤖', badge: '👓', cost: 10 },
+        { id: 'monocle', label: '片眼鏡モノクル', icon: '🤖', badge: '🧐', cost: 10 },
+        { id: 'feather', label: '旅人の羽根飾り', icon: '🤖', badge: '🪶', cost: 15 },
+        { id: 'goggles', label: '冒険ゴーグル', icon: '🤖', badge: '🥽', cost: 20 },
+        { id: 'starcrown', label: '星のかんむり', icon: '🤖', badge: '🌟', cost: 25 },
+        { id: 'crown', label: '図書王のクラウン', icon: '🤖', badge: '👑', cost: 30 },
+        { id: 'wizard', label: '魔法使いハット', icon: '🤖', badge: '🎩', cost: 40 }
+      ]
+    };
+
     const BUILTIN_LIBRARIANS = {
       osumi: {
         id: 'osumi',
@@ -579,8 +655,10 @@
         badge: '🎩',
         greets: [
           'お帰りなさいませ、若き読書家さま。\n灯りをともして、あなたをお待ちしておりましたよ。',
-          '今宵も静かな書庫で、あなたのお声を待っておりました。\n素敵な一冊と出会われたのでございますね。',
-          'おや、お帰りなさいませ。\nわたくし「おすみ」、いつでもお話をお伺いする準備ができておりますよ。'
+          '今宵も静かな書庫で、あなたのお声を待っておりました。\n素敵な一冊と出会われたのでございますね。'
+        ],
+        regularGreets: [
+          'お帰りなさいませ、いつも素敵な読書をなさるあなたさま。\n今宵も書庫の灯りをあたたかくしてお待ちしておりましたよ。'
         ],
         titlePrompts: [
           'よろしければ、そのご本の「タイトル」をお教えいただけますでしょうか？',
@@ -594,12 +672,13 @@
         emoji: '🦉',
         badge: '🔮',
         greets: [
-          'ほう、よく来たのう！\nこの静かな書庫で、君がどんな物語を持ち帰ってくれたのか楽しみにしておったぞ。',
-          'おや、足音が聞こえたぞい。\nまたひとつ、新しい知恵の扉を開いてきたようじゃのう。'
+          'ほう、よく来たのう！\nこの静かな書庫で、君がどんな物語を持ち帰ってくれたのか楽しみにしておったぞ。'
+        ],
+        regularGreets: [
+          'おっ、常連の読書家じゃな！\nたくさんのページをめくってきたのう。さあ、今日の本を聞かせておくれ。'
         ],
         titlePrompts: [
-          'まずは最初に、その本の「タイトル」を教えてくれんかのう？',
-          'どの本と語り合ってきたのか、「タイトル」を聞かせておくれ。'
+          'まずは最初に、その本の「タイトル」を教えてくれんかのう？'
         ]
       },
       mashiro: {
@@ -609,12 +688,13 @@
         emoji: '🐇',
         badge: '✨',
         greets: [
-          'やっほー！おかえり！\n待ってたよ〜！いい顔してるってことは、面白い本を読んできたんでしょ？',
-          'おっ、来たね〜！\nどんな本と出会ったのか、さっそくおしゃべりしようよ！'
+          'やっほー！おかえり！\n待ってたよ〜！いい顔してるってことは、面白い本を読んできたんでしょ？'
+        ],
+        regularGreets: [
+          'おかえり〜！すっかりこの図書室のなかまだね！\nきょうはどんな本と出会えたか、さっそく教えてよ！'
         ],
         titlePrompts: [
-          'まずは読んだ本の「タイトル」を教えて！',
-          'どんなお話だったか、まずは「タイトル」から聞かせてね！'
+          'まずは読んだ本の「タイトル」を教えて！'
         ]
       }
     };
@@ -625,18 +705,6 @@
       { id: 'globe', label: '魔法の地球儀', icon: '🌐', cost: 10 },
       { id: 'telescope', label: '星見の望遠鏡', icon: '🔭', cost: 20 },
       { id: 'grimoire', label: '古の魔導書台', icon: '📖', cost: 30 }
-    ];
-
-    const ACCESSORIES = [
-      { id: 'robo_default', label: '初期ロボボディ', icon: '🤖', badge: '', cost: 0 },
-      { id: 'ribbon', label: 'おしゃれリボン', icon: '🤖', badge: '🎀', cost: 0 },
-      { id: 'glasses', label: 'ものしりメガネ', icon: '🤖', badge: '👓', cost: 10 },
-      { id: 'monocle', label: '片眼鏡モノクル', icon: '🤖', badge: '🧐', cost: 10 },
-      { id: 'feather', label: '旅人の羽根飾り', icon: '🤖', badge: '🪶', cost: 15 },
-      { id: 'goggles', label: '冒険ゴーグル', icon: '🤖', badge: '🥽', cost: 20 },
-      { id: 'starcrown', label: '星のかんむり', icon: '🤖', badge: '🌟', cost: 25 },
-      { id: 'crown', label: '図書王のクラウン', icon: '🤖', badge: '👑', cost: 30 },
-      { id: 'wizard', label: '魔法使いハット', icon: '🤖', badge: '🎩', cost: 40 }
     ];
 
     const PERSONALITIES = [
@@ -664,8 +732,19 @@
     let books = [];
     let profile = {
       points: 0,
+      rubyEnabled: true,
       selectedLibrarian: 'osumi',
-      unlockedItems: ['hot', 'robo', 'wan', 'none', 'robo_default', 'ribbon', 'none', 'fern'],
+      unlockedItems: [
+        'hot', 'robo', 'wan', 'none',
+        'osumi_default', 'minerva_default', 'mashiro_default',
+        'robo_default', 'ribbon', 'none', 'fern'
+      ],
+      equippedByLibrarian: {
+        osumi: 'osumi_default',
+        minerva: 'minerva_default',
+        mashiro: 'mashiro_default',
+        custom: 'robo_default'
+      },
       custom: {
         name: 'ロボ司書',
         personality: 'hot',
@@ -676,6 +755,7 @@
       }
     };
 
+    let wardrobeTargetId = 'osumi';
     let chatStep = 0;
     let draftBook = { title: '', author: '', isbn: '', genre: 'story', emotion: 'dokidoki', q1: '', q2: '', q3: '' };
     let fullDialogueText = '';
@@ -683,12 +763,15 @@
     let animFrameId = null;
     let shelfGenre = 'ALL';
     let shelfEmotion = 'ALL';
+    let shelfSort = 'newest';
     let selectedShelfBookId = null;
     let scannerStream = null;
     let scannerTimer = null;
 
     const el = {
       headerRankBadge: document.getElementById('headerRankBadge'),
+      locationSubLabel: document.getElementById('locationSubLabel'),
+      toggleRubyBtn: document.getElementById('toggleRubyBtn'),
       headerPoints: document.getElementById('headerPoints'),
       headerBookCount: document.getElementById('headerBookCount'),
       viewRecord: document.getElementById('viewRecord'),
@@ -708,18 +791,23 @@
       lastUserReplyBar: document.getElementById('lastUserReplyBar'),
       stepInputArea: document.getElementById('stepInputArea'),
       openExportModalBtn: document.getElementById('openExportModalBtn'),
+      shelfSortSelect: document.getElementById('shelfSortSelect'),
       shelfGenreFilter: document.getElementById('shelfGenreFilter'),
       shelfEmotionFilter: document.getElementById('shelfEmotionFilter'),
       bookshelfShelvesArea: document.getElementById('bookshelfShelvesArea'),
       selectedBookDetailCard: document.getElementById('selectedBookDetailCard'),
       shelfEmptyState: document.getElementById('shelfEmptyState'),
       goRecordFromShelfBtn: document.getElementById('goRecordFromShelfBtn'),
+      wardrobeTargetBar: document.getElementById('wardrobeTargetBar'),
+      wardrobeTargetTitle: document.getElementById('wardrobeTargetTitle'),
       customPointDisplay: document.getElementById('customPointDisplay'),
       customPreviewAvatar: document.getElementById('customPreviewAvatar'),
+      customNameInputWrap: document.getElementById('customNameInputWrap'),
       customNameInput: document.getElementById('customNameInput'),
       customSummaryTags: document.getElementById('customSummaryTags'),
       customSampleSpeech: document.getElementById('customSampleSpeech'),
       useCustomLibrarianBtn: document.getElementById('useCustomLibrarianBtn'),
+      customOnlyOptionsWrap: document.getElementById('customOnlyOptionsWrap'),
       customImageInput: document.getElementById('customImageInput'),
       uploadCustomImageBtn: document.getElementById('uploadCustomImageBtn'),
       resetCustomImageBtn: document.getElementById('resetCustomImageBtn'),
@@ -755,8 +843,15 @@
           profile = {
             ...profile,
             ...parsed,
+            equippedByLibrarian: {
+              ...profile.equippedByLibrarian,
+              ...(parsed.equippedByLibrarian || {})
+            },
             custom: { ...profile.custom, ...(parsed.custom || {}) }
           };
+          if (parsed.custom && parsed.custom.accessory && !parsed.equippedByLibrarian) {
+            profile.equippedByLibrarian.custom = parsed.custom.accessory;
+          }
         }
       } catch (e) {
         console.error(e);
@@ -770,6 +865,11 @@
       } catch (e) {
         showToast('ほぞんようりょうが いっぱいかも…');
       }
+    }
+
+    function applyRubyMode() {
+      document.body.classList.toggle('no-ruby', !profile.rubyEnabled);
+      el.toggleRubyBtn.textContent = profile.rubyEnabled ? 'ルビ：ON' : 'ルビ：OFF';
     }
 
     function showToast(msg) {
@@ -787,6 +887,23 @@
         .replace(/"/g, '&quot;');
     }
 
+    // 読んだ冊数による図書室の変化ステージ
+    function getLibraryStage(count) {
+      if (count >= 30) {
+        return { level: 4, place: '場所：星降る大書庫（常連の聖域）', sparkCount: 28, extraLamp: true };
+      }
+      if (count >= 15) {
+        return { level: 3, place: '場所：灯りあふれる古書ギャラリー', sparkCount: 22, extraLamp: true };
+      }
+      if (count >= 7) {
+        return { level: 2, place: '場所：秘密の図書室・暖炉のそば', sparkCount: 16, extraLamp: false };
+      }
+      if (count >= 3) {
+        return { level: 1, place: '場所：秘密の図書室・ランプの席', sparkCount: 12, extraLamp: false };
+      }
+      return { level: 0, place: '場所：秘密の図書室・はじまりの席', sparkCount: 8, extraLamp: false };
+    }
+
     function getRankName(count) {
       if (count >= 30) return '伝説の図書マスター';
       if (count >= 15) return '博識ブックマイスター';
@@ -795,23 +912,32 @@
       return '見習い読書家';
     }
 
+    function getEquippedItem(libId) {
+      const list = LIBRARIAN_WARDROBE[libId] || LIBRARIAN_WARDROBE.custom;
+      const eqId = profile.equippedByLibrarian[libId] || list[0].id;
+      return list.find((item) => item.id === eqId) || list[0];
+    }
+
     function getCustomLibrarianData() {
       const p = PERSONALITIES.find((x) => x.id === profile.custom.personality) || PERSONALITIES[0];
       const e = ENDINGS.find((x) => x.id === profile.custom.ending) || ENDINGS[0];
-      const a = ACCESSORIES.find((x) => x.id === profile.custom.accessory) || ACCESSORIES[0];
+      const eq = getEquippedItem('custom');
       const name = (profile.custom.name || 'ロボ司書').trim();
 
       return {
         id: 'custom',
         name,
         role: 'オリジナル司書',
-        emoji: a.icon,
-        badge: a.badge,
-        accessoryId: a.id,
+        emoji: '🤖',
+        badge: eq.badge || eq.icon,
+        equippedId: eq.id,
         imageDataUrl: profile.custom.imageDataUrl,
         greets: [
           `${p.greet}${e.suffix}\nぼく「${name}」が きみの読書をしっかりサポートする${e.suffix}`,
           `やあ、待ってた${e.suffix} 「${name}」と 今日の本のお話をしよう${e.suffix}`
+        ],
+        regularGreets: [
+          `${p.greet}${e.suffix} 今日もたくさん読んでいてすごい${e.suffix}\nぼく「${name}」と 今日の本のお話をしよう${e.suffix}`
         ],
         titlePrompts: [
           `まずは、読んだ本の「タイトル」を教えてほしい${e.suffix}`,
@@ -823,13 +949,23 @@
       };
     }
 
-    function getActiveLibrarian() {
-      if (profile.selectedLibrarian === 'custom') return getCustomLibrarianData();
-      return BUILTIN_LIBRARIANS[profile.selectedLibrarian] || BUILTIN_LIBRARIANS.osumi;
+    function getLibrarianById(id) {
+      if (id === 'custom') return getCustomLibrarianData();
+      const base = BUILTIN_LIBRARIANS[id] || BUILTIN_LIBRARIANS.osumi;
+      const eq = getEquippedItem(base.id);
+      return {
+        ...base,
+        badge: eq.icon || base.badge,
+        equippedId: eq.id
+      };
     }
 
-    // ==================== 精細ドット絵シーン＆背景アイテム描画 ====================
-    const sparkles = Array.from({ length: 18 }, (_, i) => ({
+    function getActiveLibrarian() {
+      return getLibrarianById(profile.selectedLibrarian);
+    }
+
+    // ==================== 精細ドット絵シーン＆背景アイテム・着せ替え描画 ====================
+    const sparkles = Array.from({ length: 28 }, (_, i) => ({
       x: ((i * 37) % 250) + 10,
       y: ((i * 23) % 120) + 12,
       phase: i * 0.7,
@@ -843,14 +979,12 @@
 
     function drawBackgroundDecor(ctx, decorId, timeSec) {
       if (decorId === 'fern') {
-        // 左手前のシダ鉢植え
         drawPx(ctx, 56, 152, 16, 16, '#8C4E2B');
         drawPx(ctx, 54, 150, 20, 4, '#A8623A');
         drawPx(ctx, 62, 140, 4, 10, '#3B7A4A');
         drawPx(ctx, 54, 142, 8, 5, '#4C965E');
         drawPx(ctx, 66, 142, 8, 5, '#4C965E');
       } else if (decorId === 'globe') {
-        // 右手前の魔法の地球儀
         drawPx(ctx, 202, 164, 12, 4, '#7A5424');
         drawPx(ctx, 207, 156, 2, 8, '#D99B38');
         drawPx(ctx, 201, 142, 14, 14, '#2E6B8A');
@@ -858,14 +992,12 @@
         drawPx(ctx, 209, 148, 4, 4, '#6AB06E');
         if (Math.sin(timeSec * 3) > 0.2) drawPx(ctx, 204, 143, 2, 2, '#FFE89E');
       } else if (decorId === 'telescope') {
-        // 左手前の星見の望遠鏡
         drawPx(ctx, 58, 154, 2, 14, '#9E7B56');
         drawPx(ctx, 64, 154, 2, 14, '#9E7B56');
         drawPx(ctx, 61, 156, 2, 12, '#7A5424');
         drawPx(ctx, 52, 142, 20, 6, '#D99B38');
         drawPx(ctx, 48, 140, 5, 8, '#FFE39E');
       } else if (decorId === 'grimoire') {
-        // 右手前の魔導書台
         drawPx(ctx, 198, 158, 22, 10, '#5C3A21');
         drawPx(ctx, 200, 148, 18, 10, '#6E2C23');
         drawPx(ctx, 202, 149, 14, 8, '#F5EAD6');
@@ -874,6 +1006,7 @@
     }
 
     function drawLibraryBackground(ctx, timeSec) {
+      const stage = getLibraryStage(books.length);
       const bands = ['#120B07', '#19100A', '#22150D', '#2A1A10', '#1D120B', '#110A06'];
       const bandH = 180 / bands.length;
       bands.forEach((col, i) => drawPx(ctx, 0, i * bandH, 270, bandH + 1, col));
@@ -892,11 +1025,20 @@
         }
       });
 
+      // 読んだ冊数が増えると中央の灯りが広がり、上の飾り棚に黄金の本が増える
+      const glowBoost = 0.14 + stage.level * 0.04;
       for (let ly = 10; ly < 145; ly += 2) {
-        const spread = Math.max(10, 42 - Math.abs(ly - 65) * 0.28);
-        const alpha = Math.max(0.03, 0.16 - Math.abs(ly - 65) * 0.0012);
+        const spread = Math.max(10, 38 + stage.level * 4 - Math.abs(ly - 65) * 0.28);
+        const alpha = Math.max(0.03, glowBoost - Math.abs(ly - 65) * 0.0011);
         ctx.fillStyle = `rgba(255, 206, 118, ${alpha.toFixed(3)})`;
         ctx.fillRect(Math.floor(135 - spread), ly, Math.floor(spread * 2), 2);
+      }
+
+      if (stage.level >= 1) {
+        for (let g = 0; g < Math.min(5, stage.level + 1); g++) {
+          drawPx(ctx, 112 + g * 10, 26, 6, 12, '#D99B38');
+          drawPx(ctx, 113 + g * 10, 28, 4, 2, '#FFE89E');
+        }
       }
 
       const flicker = Math.sin(timeSec * 6) > 0 ? 1 : 0;
@@ -908,9 +1050,15 @@
       drawPx(ctx, 234, 113 + flicker, 2, 5, '#FFE89E');
       drawPx(ctx, 233, 115 + flicker, 4, 3, '#FF9E3D');
 
+      if (stage.extraLamp) {
+        drawPx(ctx, 133, 12, 4, 8, '#D99B38');
+        drawPx(ctx, 132, 20, 6, 4 + flicker, '#FFE89E');
+      }
+
       drawBackgroundDecor(ctx, profile.custom.decor || 'fern', timeSec);
 
-      sparkles.forEach((sp) => {
+      const activeSparks = sparkles.slice(0, stage.sparkCount);
+      activeSparks.forEach((sp) => {
         const yy = sp.y + Math.sin(timeSec * 1.4 + sp.phase) * 4;
         const bright = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * 2.2 + sp.phase));
         ctx.fillStyle = `rgba(255, 228, 155, ${bright.toFixed(2)})`;
@@ -918,7 +1066,7 @@
       });
     }
 
-    function drawOsumiSprite(ctx, cx, baseY, bob) {
+    function drawOsumiSprite(ctx, cx, baseY, bob, equippedId) {
       const y = baseY + bob;
       drawPx(ctx, cx - 13, y - 78, 6, 28, '#232029');
       drawPx(ctx, cx - 12, y - 75, 4, 22, '#352F3D');
@@ -932,7 +1080,9 @@
       drawPx(ctx, cx - 19, y - 20, 6, 20, '#141218');
       drawPx(ctx, cx + 13, y - 20, 6, 20, '#141218');
       drawPx(ctx, cx - 6, y - 41, 12, 22, '#F5EDE0');
-      drawPx(ctx, cx - 7, y - 39, 14, 4, '#D99B38');
+
+      const tieColor = equippedId === 'osumi_bowtie' ? '#D93848' : '#D99B38';
+      drawPx(ctx, cx - 7, y - 39, 14, 4, tieColor);
       drawPx(ctx, cx - 2, y - 37, 4, 6, '#FFE39E');
 
       drawPx(ctx, cx - 15, y - 54, 30, 16, '#26232E');
@@ -952,9 +1102,17 @@
       drawPx(ctx, cx - 10, y - 22, 20, 13, '#6B3E26');
       drawPx(ctx, cx - 9, y - 21, 18, 11, '#F5EAD6');
       drawPx(ctx, cx - 1, y - 21, 2, 11, '#8C583A');
+
+      if (equippedId === 'osumi_watch') {
+        drawPx(ctx, cx + 14, y - 26, 7, 7, '#FFD25A');
+        drawPx(ctx, cx + 16, y - 24, 3, 3, '#FFFDF5');
+      } else if (equippedId === 'osumi_star') {
+        drawPx(ctx, cx + 15, y - 34, 4, 4, '#FFE89E');
+        drawPx(ctx, cx - 18, y - 32, 3, 3, '#7DF9FF');
+      }
     }
 
-    function drawMinervaSprite(ctx, cx, baseY, bob) {
+    function drawMinervaSprite(ctx, cx, baseY, bob, equippedId) {
       const y = baseY + bob;
       drawPx(ctx, cx - 16, y - 62, 6, 8, '#69462E');
       drawPx(ctx, cx + 10, y - 62, 6, 8, '#69462E');
@@ -975,9 +1133,21 @@
       drawPx(ctx, cx + 7, y - 50, 2, 2, '#FFFFFF');
 
       drawPx(ctx, cx - 2, y - 44, 4, 4, '#E89B38');
+
+      if (equippedId === 'minerva_glasses') {
+        drawPx(ctx, cx - 13, y - 52, 10, 10, '#D99B38');
+        drawPx(ctx, cx + 3, y - 52, 10, 10, '#D99B38');
+        drawPx(ctx, cx - 3, y - 48, 6, 2, '#D99B38');
+      } else if (equippedId === 'minerva_quill') {
+        drawPx(ctx, cx + 16, y - 38, 3, 14, '#F5EAD6');
+        drawPx(ctx, cx + 17, y - 44, 4, 7, '#FFE39E');
+      } else if (equippedId === 'minerva_tome') {
+        drawPx(ctx, cx - 8, y - 18, 16, 10, '#4B367C');
+        drawPx(ctx, cx - 6, y - 16, 12, 6, '#FFE89E');
+      }
     }
 
-    function drawMashiroSprite(ctx, cx, baseY, bob) {
+    function drawMashiroSprite(ctx, cx, baseY, bob, equippedId) {
       const y = baseY + bob;
       drawPx(ctx, cx - 13, y - 78, 6, 28, '#FAF5EC');
       drawPx(ctx, cx - 11, y - 73, 2, 17, '#F2B3C2');
@@ -998,6 +1168,16 @@
       drawPx(ctx, cx - 12, y - 42, 4, 2, '#F4A6B8');
       drawPx(ctx, cx + 8, y - 42, 4, 2, '#F4A6B8');
       drawPx(ctx, cx - 3, y - 40, 6, 2, '#5A3E2B');
+
+      if (equippedId === 'mashiro_flower') {
+        drawPx(ctx, cx + 8, y - 58, 6, 6, '#F48FB1');
+        drawPx(ctx, cx + 10, y - 56, 2, 2, '#FFE082');
+      } else if (equippedId === 'mashiro_bell') {
+        drawPx(ctx, cx - 2, y - 34, 4, 4, '#FFD25A');
+      } else if (equippedId === 'mashiro_bird') {
+        drawPx(ctx, cx - 21, y - 46, 6, 5, '#7DF9FF');
+        drawPx(ctx, cx - 23, y - 45, 2, 2, '#FFD25A');
+      }
     }
 
     function drawCustomRobotSprite(ctx, cx, baseY, bob, lib) {
@@ -1014,33 +1194,34 @@
       drawPx(ctx, cx - 13, y - 32, 26, 32, '#332C27');
       drawPx(ctx, cx - 4, y - 24, 8, 4, '#F3C97B');
 
-      if (lib.accessoryId === 'ribbon') {
+      const eqId = lib.equippedId;
+      if (eqId === 'ribbon') {
         drawPx(ctx, cx - 8, y - 58, 6, 4, '#E86A8A');
         drawPx(ctx, cx + 2, y - 58, 6, 4, '#E86A8A');
         drawPx(ctx, cx - 2, y - 57, 4, 3, '#FFA3BA');
-      } else if (lib.accessoryId === 'glasses') {
+      } else if (eqId === 'glasses') {
         drawPx(ctx, cx - 9, y - 49, 7, 5, '#F3C97B');
         drawPx(ctx, cx + 2, y - 49, 7, 5, '#F3C97B');
-      } else if (lib.accessoryId === 'monocle') {
+      } else if (eqId === 'monocle') {
         drawPx(ctx, cx + 2, y - 49, 7, 5, '#FFE39E');
         drawPx(ctx, cx + 9, y - 45, 2, 8, '#D99B38');
-      } else if (lib.accessoryId === 'feather') {
+      } else if (eqId === 'feather') {
         drawPx(ctx, cx + 6, y - 62, 4, 8, '#F5EAD6');
         drawPx(ctx, cx + 8, y - 66, 3, 5, '#7DF9FF');
-      } else if (lib.accessoryId === 'goggles') {
+      } else if (eqId === 'goggles') {
         drawPx(ctx, cx - 11, y - 50, 22, 7, '#C97A2B');
         drawPx(ctx, cx - 8, y - 48, 6, 3, '#98F5FF');
         drawPx(ctx, cx + 2, y - 48, 6, 3, '#98F5FF');
-      } else if (lib.accessoryId === 'starcrown') {
+      } else if (eqId === 'starcrown') {
         drawPx(ctx, cx - 8, y - 62, 16, 4, '#FFE39E');
         drawPx(ctx, cx - 6, y - 65, 3, 3, '#FFF8D6');
         drawPx(ctx, cx + 3, y - 65, 3, 3, '#FFF8D6');
-      } else if (lib.accessoryId === 'crown') {
+      } else if (eqId === 'crown') {
         drawPx(ctx, cx - 10, y - 62, 20, 6, '#FFD25A');
         drawPx(ctx, cx - 10, y - 65, 3, 3, '#FFD25A');
         drawPx(ctx, cx - 1, y - 66, 3, 4, '#FFD25A');
         drawPx(ctx, cx + 7, y - 65, 3, 3, '#FFD25A');
-      } else if (lib.accessoryId === 'wizard') {
+      } else if (eqId === 'wizard') {
         drawPx(ctx, cx - 18, y - 57, 36, 3, '#4A3878');
         drawPx(ctx, cx - 11, y - 66, 22, 9, '#4A3878');
         drawPx(ctx, cx - 6, y - 74, 12, 8, '#3B2C63');
@@ -1065,9 +1246,9 @@
           el.customUserImageOverlay.innerHTML = `<img src="${lib.imageDataUrl}" alt="${escapeHTML(lib.name)}" class="w-full h-full object-cover" />`;
         } else {
           el.customUserImageOverlay.classList.add('hidden');
-          if (lib.id === 'osumi') drawOsumiSprite(ctx, 135, 168, bob);
-          else if (lib.id === 'minerva') drawMinervaSprite(ctx, 135, 168, bob);
-          else if (lib.id === 'mashiro') drawMashiroSprite(ctx, 135, 168, bob);
+          if (lib.id === 'osumi') drawOsumiSprite(ctx, 135, 168, bob, lib.equippedId);
+          else if (lib.id === 'minerva') drawMinervaSprite(ctx, 135, 168, bob, lib.equippedId);
+          else if (lib.id === 'mashiro') drawMashiroSprite(ctx, 135, 168, bob, lib.equippedId);
           else drawCustomRobotSprite(ctx, 135, 168, bob, lib);
         }
 
@@ -1154,9 +1335,11 @@
     function generateEssayDraft(book) {
       const genreObj = GENRES.find((g) => g.id === book.genre) || GENRES[0];
       const emoObj = EMOTIONS.find((e) => e.id === book.emotion) || EMOTIONS[0];
+      const gName = genreObj.plainLabel || genreObj.label;
+      const eName = emoObj.plainLabel || emoObj.label;
 
       const p1 = `【はじめ】\nわたしは『${book.bookTitle}』という本を読みました。この本を手に取ったきっかけは、${book.beginning}からです。`;
-      const p2 = `【なか】\nこの本の中でいちばん心に残ったのは、${book.middle}ところです。読んでいてとても「${emoObj.label}」という気持ちになり、${genreObj.label}ならではの魅力に引きこまれました。`;
+      const p2 = `【なか】\nこの本の中でいちばん心に残ったのは、${book.middle}ところです。読んでいてとても「${eName}」という気持ちになり、${gName}ならではの魅力に引きこまれました。`;
       const p3 = `【おわり】\nこの本を読んで、${book.ending}。これからもいろいろな本と出会って、新しい発見をしていきたいです。`;
 
       return `${p1}\n\n${p2}\n\n${p3}`;
@@ -1164,7 +1347,9 @@
 
     // ==================== 画面制御・ステップ進行 ====================
     function updateHeader() {
-      el.headerRankBadge.textContent = getRankName(books.length);
+      const stage = getLibraryStage(books.length);
+      el.headerRankBadge.innerHTML = `${getRankName(books.length)}`;
+      el.locationSubLabel.innerHTML = `${stage.place}`;
       el.headerPoints.textContent = `${profile.points} pt`;
       el.headerBookCount.textContent = `${books.length} さつ`;
     }
@@ -1218,13 +1403,20 @@
 
     function startConversation(withGreeting = true) {
       const lib = getActiveLibrarian();
+      const stage = getLibraryStage(books.length);
       chatStep = 0;
       draftBook = { title: '', author: '', isbn: '', genre: 'story', emotion: 'dokidoki', q1: '', q2: '', q3: '' };
       el.speakerNamePlate.textContent = lib.name;
       el.stageMoodTag.textContent = `🕯️ ${lib.name}と ふたりきりの時間`;
       el.lastUserReplyBar.classList.add('hidden');
+
+      let greetLine = pickRandom(lib.greets);
+      if (stage.level >= 2 && lib.regularGreets && Math.random() < 0.5) {
+        greetLine = pickRandom(lib.regularGreets);
+      }
+
       const promptText = withGreeting
-        ? `${pickRandom(lib.greets)}\n${pickRandom(lib.titlePrompts)}`
+        ? `${greetLine}\n${pickRandom(lib.titlePrompts)}`
         : pickRandom(lib.titlePrompts);
       typeDialogue(promptText);
       renderStepInput();
@@ -1233,7 +1425,7 @@
     function advanceDialogue(nextText, stepBadge, userReplyText = '') {
       const lib = getActiveLibrarian();
       el.speakerNamePlate.textContent = lib.name;
-      el.stepProgressBadge.textContent = stepBadge;
+      el.stepProgressBadge.innerHTML = stepBadge;
       typeDialogue(nextText);
 
       if (userReplyText) {
@@ -1249,16 +1441,16 @@
       el.stepInputArea.innerHTML = '';
 
       if (chatStep === 0) {
-        el.stepProgressBadge.textContent = '1 / 5 本のタイトル';
+        el.stepProgressBadge.innerHTML = '1 / 5 <ruby>本<rt>ほん</rt></ruby>のタイトル';
         el.stepInputArea.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[#F3C97B]">本のタイトルを 教えてね</span>
+            <span class="text-xs font-bold text-[#F3C97B]"><ruby>本<rt>ほん</rt></ruby>のタイトルを 教えてね</span>
             <button
               type="button"
               id="startBarcodeBtn"
               class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-[#FFE7AD] border border-[#F3C97B]/40"
             >
-              📷 バーコード読取
+              📷 バーコード<ruby>読取<rt>よみと</rt></ruby>
             </button>
           </div>
           <input
@@ -1278,7 +1470,7 @@
             id="submitTitleBtn"
             class="w-full py-2.5 rounded-xl bg-[#3B826E] hover:bg-[#469680] text-white font-black text-xs shadow-[0_3px_0_#1E493D] transition"
           >
-            この本について話す ▶
+            この<ruby>本<rt>ほん</rt></ruby>について<ruby>話<rt>はな</rt></ruby>す ▶
           </button>
         `;
 
@@ -1310,7 +1502,7 @@
           btn.addEventListener('click', () => {
             draftBook.genre = g.id;
             chatStep = 2;
-            advanceDialogue(buildDynamicEmotionQuestion(lib, g.label), '3 / 5 読後の気持ち', `${g.emoji} ${g.label}`);
+            advanceDialogue(buildDynamicEmotionQuestion(lib, g.plainLabel || g.label), '3 / 5 <ruby>読後<rt>どくご</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ち', `${g.emoji} ${g.plainLabel || g.label}`);
             renderStepInput();
           });
           grid.appendChild(btn);
@@ -1330,7 +1522,7 @@
           btn.addEventListener('click', () => {
             draftBook.emotion = emo.id;
             chatStep = 3;
-            advanceDialogue(buildDynamicQ1Question(lib, emo.label), '4 / 5 はじめの質問', `${emo.emoji} ${emo.label}`);
+            advanceDialogue(buildDynamicQ1Question(lib, emo.plainLabel || emo.label), '4 / 5 はじめの<ruby>質問<rt>しつもん</rt></ruby>', `${emo.emoji} ${emo.plainLabel || emo.label}`);
             renderStepInput();
           });
           grid.appendChild(btn);
@@ -1367,7 +1559,7 @@
             id="submitStepAnswerBtn"
             class="w-full py-2.5 rounded-xl bg-[#D98A2B] hover:bg-[#E59738] text-white font-black text-xs shadow-[0_3px_0_#995B12] transition"
           >
-            ${chatStep === 5 ? '✨ 感想文の下書きをつくる' : '司書にこたえる ▶'}
+            ${chatStep === 5 ? '✨ <ruby>感想文<rt>かんそうぶん</rt></ruby>の<ruby>下書<rt>したが</rt></ruby>きをつくる' : '<ruby>司書<rt>ししょ</rt></ruby>にこたえる ▶'}
           </button>
         `;
 
@@ -1396,12 +1588,12 @@
           if (chatStep === 3) {
             draftBook.q1 = ans;
             chatStep = 4;
-            advanceDialogue(buildDynamicQ2Question(lib, ans, genreObj.q2Prompt), '5 / 5 なかの質問', ans);
+            advanceDialogue(buildDynamicQ2Question(lib, ans, genreObj.q2Prompt), '5 / 5 なかの<ruby>質問<rt>しつもん</rt></ruby>', ans);
             renderStepInput();
           } else if (chatStep === 4) {
             draftBook.q2 = ans;
             chatStep = 5;
-            advanceDialogue(buildDynamicQ3Question(lib, ans), 'さいご おわりの質問', ans);
+            advanceDialogue(buildDynamicQ3Question(lib, ans), 'さいご おわりの<ruby>質問<rt>しつもん</rt></ruby>', ans);
             renderStepInput();
           } else if (chatStep === 5) {
             draftBook.q3 = ans;
@@ -1438,7 +1630,7 @@
 
             chatStep = 6;
             el.stageMoodTag.textContent = '✨ 記録完了（＋10 しおりpt）';
-            advanceDialogue(`${buildDynamicCompleteText(lib, draftBook.title)}\n（＋10 しおりポイント ゲット！）`, '完了', ans);
+            advanceDialogue(`${buildDynamicCompleteText(lib, draftBook.title)}\n（＋10 しおりポイント ゲット！）`, '<ruby>完了<rt>かんりょう</rt></ruby>', ans);
             renderStepInput();
             showToast('✨ 本棚に飾った＆10ptゲット！');
           }
@@ -1456,14 +1648,14 @@
               id="copyCompletedEssayBtn"
               class="py-2.5 rounded-xl bg-[#3B826E] text-white font-bold text-xs shadow-[0_3px_0_#1E493D]"
             >
-              📋 下書きをコピー
+              📋 <ruby>下書<rt>したが</rt></ruby>きをコピー
             </button>
             <button
               type="button"
               id="goShelfAfterSaveBtn"
               class="py-2.5 rounded-xl bg-white/10 text-[#FFE7AD] border border-[#F3C97B]/40 font-bold text-xs"
             >
-              📚 本棚を見に行く
+              📚 <ruby>本棚<rt>ほんだな</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く
             </button>
           </div>
           <button
@@ -1471,7 +1663,7 @@
             id="recordAnotherBookBtn"
             class="w-full py-2 rounded-xl bg-white/5 text-[#E5D5BE] font-bold text-xs"
           >
-            ＋ もう1さつ 司書と話す
+            ＋ もう1さつ <ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す
           </button>
         `;
 
@@ -1483,7 +1675,7 @@
       }
     }
 
-    // ==================== マイ本棚（棚板＋背表紙＋羊皮紙カード） ====================
+    // ==================== マイ本棚（並び替え＋棚板＋背表紙＋羊皮紙カード） ====================
     function renderShelfFilters() {
       el.shelfGenreFilter.innerHTML = '';
       const allG = document.createElement('button');
@@ -1506,7 +1698,7 @@
         btn.className = `shrink-0 px-3 py-1 rounded-full text-xs font-bold border transition ${
           active ? 'bg-[#F3C97B] text-[#1E120A] border-[#FFE7AD]' : 'bg-white/5 text-[#CBB89D] border-white/15'
         }`;
-        btn.textContent = `${g.emoji} ${g.label}`;
+        btn.innerHTML = `${g.emoji} ${g.label}`;
         btn.addEventListener('click', () => {
           shelfGenre = g.id;
           renderShelfFilters();
@@ -1536,13 +1728,43 @@
         btn.className = `shrink-0 px-3 py-1 rounded-full text-xs font-bold border transition ${
           active ? 'bg-[#3B826E] text-white border-[#8FD4C0]' : 'bg-white/5 text-[#CBB89D] border-white/15'
         }`;
-        btn.textContent = `${emo.emoji} ${emo.label}`;
+        btn.innerHTML = `${emo.emoji} ${emo.label}`;
         btn.addEventListener('click', () => {
           shelfEmotion = emo.id;
           renderShelfFilters();
           renderBookshelf();
         });
         el.shelfEmotionFilter.appendChild(btn);
+      });
+    }
+
+    function getSortedFilteredBooks() {
+      const list = books.filter((b) => {
+        const gOk = shelfGenre === 'ALL' || b.genre === shelfGenre;
+        const eOk = shelfEmotion === 'ALL' || b.emotion === shelfEmotion;
+        return gOk && eOk;
+      });
+
+      const genreOrder = GENRES.map((g) => g.id);
+      const emoOrder = EMOTIONS.map((e) => e.id);
+
+      return list.sort((a, b) => {
+        if (shelfSort === 'oldest') {
+          return new Date(a.readDate || 0) - new Date(b.readDate || 0);
+        }
+        if (shelfSort === 'pinned') {
+          if (Boolean(b.pinned) !== Boolean(a.pinned)) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+          return new Date(b.readDate || 0) - new Date(a.readDate || 0);
+        }
+        if (shelfSort === 'genre') {
+          const diff = genreOrder.indexOf(a.genre) - genreOrder.indexOf(b.genre);
+          return diff !== 0 ? diff : new Date(b.readDate || 0) - new Date(a.readDate || 0);
+        }
+        if (shelfSort === 'emotion') {
+          const diff = emoOrder.indexOf(a.emotion) - emoOrder.indexOf(b.emotion);
+          return diff !== 0 ? diff : new Date(b.readDate || 0) - new Date(a.readDate || 0);
+        }
+        return new Date(b.readDate || 0) - new Date(a.readDate || 0);
       });
     }
 
@@ -1570,7 +1792,7 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#2A1B11] text-[#FFE7AD] border border-[#B87B28]">${gObj.emoji} ${gObj.label}</span>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#223932] text-[#C8EFE3]">${eObj.emoji} ${eObj.label}</span>
-                ${book.pinned ? `<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#8A3329] text-[#FFE7AD]">🔖 お気に入り</span>` : ''}
+                ${book.pinned ? `<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#8A3329] text-[#FFE7AD]">🔖 お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>り</span>` : ''}
               </div>
               <h3 class="text-base font-black text-[#2B1D12]">『${escapeHTML(book.bookTitle)}』</h3>
               ${book.author ? `<div class="text-xs font-bold text-[#5C3F24]">作者：${escapeHTML(book.author)}</div>` : ''}
@@ -1588,7 +1810,7 @@
           </div>
 
           <div class="text-[11px] font-bold text-[#4A311B] bg-[#2A1B11]/10 rounded-lg px-3 py-2">
-            🕯️ 司書のひとことヒント：${escapeHTML(gObj.nextHint)}
+            🕯️ <ruby>司書<rt>ししょ</rt></ruby>のひとことヒント：${escapeHTML(gObj.nextHint)}
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1598,14 +1820,14 @@
                 id="detailOpenEssayBtn"
                 class="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#2F6F5E] text-white shadow-[0_2px_0_#1D4A3E]"
               >
-                📝 感想文の下書きを見る・コピー
+                📝 <ruby>感想文<rt>かんそうぶん</rt></ruby>の<ruby>下書<rt>したが</rt></ruby>き
               </button>
               <button
                 type="button"
                 id="detailTogglePinBtn"
                 class="text-xs font-bold px-2.5 py-2 rounded-xl bg-[#2A1B11] text-[#FFE7AD] border border-[#B87B28]/60"
               >
-                ${book.pinned ? '🔖 しおりを外す' : '🔖 しおりを挟む'}
+                ${book.pinned ? '🔖 しおりを<ruby>外<rt>はず</rt></ruby>す' : '🔖 しおりを<ruby>挟<rt>はさ</rt></ruby>む'}
               </button>
             </div>
             <button
@@ -1613,7 +1835,7 @@
               id="detailDeleteBookBtn"
               class="text-xs font-bold text-[#8A2E22] hover:text-[#5E1B12] underline"
             >
-              本棚からしまう
+              <ruby>本棚<rt>ほんだな</rt></ruby>からしまう
             </button>
           </div>
         </div>
@@ -1647,12 +1869,7 @@
     }
 
     function renderBookshelf() {
-      const filtered = books.filter((b) => {
-        const gOk = shelfGenre === 'ALL' || b.genre === shelfGenre;
-        const eOk = shelfEmotion === 'ALL' || b.emotion === shelfEmotion;
-        return gOk && eOk;
-      });
-
+      const filtered = getSortedFilteredBooks();
       el.bookshelfShelvesArea.innerHTML = '';
 
       if (filtered.length === 0) {
@@ -1701,7 +1918,7 @@
       renderBookDetailCard(activeBook);
     }
 
-    // ==================== 司書＆図書室の模様替え ====================
+    // ==================== 全司書着せ替え＆模様替え ====================
     function isUnlocked(itemId) {
       return profile.unlockedItems.includes(itemId);
     }
@@ -1731,65 +1948,83 @@
     }
 
     function renderCustomRoom() {
-      const customLib = getCustomLibrarianData();
+      const targetLib = getLibrarianById(wardrobeTargetId);
+      const eqItem = getEquippedItem(wardrobeTargetId);
+      const wardrobeList = LIBRARIAN_WARDROBE[wardrobeTargetId] || LIBRARIAN_WARDROBE.custom;
+
       el.customPointDisplay.textContent = String(profile.points);
+
+      // 対象司書タブ
+      const targets = [
+        { id: 'osumi', name: 'おすみ' },
+        { id: 'minerva', name: 'ミネルバ' },
+        { id: 'mashiro', name: 'ましろ' },
+        { id: 'custom', name: getCustomLibrarianData().name }
+      ];
+      el.wardrobeTargetBar.innerHTML = '';
+      targets.forEach((t) => {
+        const active = wardrobeTargetId === t.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `py-1.5 px-2 rounded-xl border text-xs font-bold truncate transition ${
+          active ? 'bg-[#2A1B11] text-[#FFE7AD] border-[#F3C97B]' : 'bg-[#F7EEDB] text-[#3B2312] border-[#8C6A43]/60'
+        }`;
+        btn.textContent = t.name;
+        btn.addEventListener('click', () => {
+          wardrobeTargetId = t.id;
+          renderCustomRoom();
+        });
+        el.wardrobeTargetBar.appendChild(btn);
+      });
+
+      el.wardrobeTargetTitle.textContent = `${targetLib.name}（${targetLib.role}）`;
+      el.customNameInputWrap.classList.toggle('hidden', wardrobeTargetId !== 'custom');
+      el.customOnlyOptionsWrap.classList.toggle('hidden', wardrobeTargetId !== 'custom');
       el.customNameInput.value = profile.custom.name;
-      el.customPreviewAvatar.innerHTML = customLib.imageDataUrl
-        ? `<img src="${customLib.imageDataUrl}" class="w-full h-full object-cover" />`
-        : `<span class="relative">${customLib.emoji}${customLib.badge ? `<span class="text-sm absolute -top-2 -right-2">${customLib.badge}</span>` : ''}</span>`;
+
+      el.customPreviewAvatar.innerHTML = (wardrobeTargetId === 'custom' && targetLib.imageDataUrl)
+        ? `<img src="${targetLib.imageDataUrl}" class="w-full h-full object-cover" />`
+        : `<span class="relative">${targetLib.emoji}<span class="text-sm absolute -top-2 -right-2">${eqItem.icon}</span></span>`;
 
       const pObj = PERSONALITIES.find((p) => p.id === profile.custom.personality) || PERSONALITIES[0];
       const eObj = ENDINGS.find((e) => e.id === profile.custom.ending) || ENDINGS[0];
       const dObj = DECORS.find((d) => d.id === profile.custom.decor) || DECORS[1];
-      el.customSummaryTags.textContent = `性格：${pObj.label} ／ 語尾：${eObj.label} ／ 飾り：${dObj.label}`;
-      el.customSampleSpeech.textContent = `「${customLib.greets[0].replace(/\n/g, '')}」`;
 
-      // 背景アイテム
-      el.customDecorGrid.innerHTML = '';
-      DECORS.forEach((dec) => {
-        const unlocked = isUnlocked(dec.id);
-        const active = (profile.custom.decor || 'fern') === dec.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs font-bold transition ${
-          active ? 'bg-[#223932] border-[#549C89] text-[#C8EFE3]' : unlocked ? 'bg-[#F7EEDB] border-[#8C6A43] text-[#2B1D12]' : 'bg-[#CBB388]/60 border-[#8C6A43]/60 text-[#5C3F24]'
-        }`;
-        btn.innerHTML = `
-          <span>${dec.icon} ${dec.label}</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/15">${unlocked ? (active ? '設置中' : '所持') : `🔒${dec.cost}pt`}</span>
-        `;
-        btn.addEventListener('click', () => {
-          unlockOrSelect(dec.id, dec.cost, () => {
-            profile.custom.decor = dec.id;
-          });
-        });
-        el.customDecorGrid.appendChild(btn);
-      });
+      if (wardrobeTargetId === 'custom') {
+        el.customSummaryTags.textContent = `装備：${eqItem.label} ／ 性格：${pObj.label} ／ 語尾：${eObj.label}`;
+        el.customSampleSpeech.textContent = `「${getCustomLibrarianData().greets[0].replace(/\n/g, '')}」`;
+      } else {
+        el.customSummaryTags.textContent = `装備：${eqItem.label} ／ 書庫の飾り：${dObj.label}`;
+        el.customSampleSpeech.textContent = `「${targetLib.greets[0].replace(/\n/g, '')}」`;
+      }
 
-      // 着せ替えパーツ
+      // 選んだ司書の着せ替え＆小物
       el.customAccessoryGrid.innerHTML = '';
-      ACCESSORIES.forEach((acc) => {
-        const unlocked = isUnlocked(acc.id);
-        const active = profile.custom.accessory === acc.id && !profile.custom.imageDataUrl;
+      wardrobeList.forEach((item) => {
+        const unlocked = isUnlocked(item.id);
+        const active = eqItem.id === item.id && !(wardrobeTargetId === 'custom' && profile.custom.imageDataUrl);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs font-bold transition ${
           active ? 'bg-[#223932] border-[#549C89] text-[#C8EFE3]' : unlocked ? 'bg-[#F7EEDB] border-[#8C6A43] text-[#2B1D12]' : 'bg-[#CBB388]/60 border-[#8C6A43]/60 text-[#5C3F24]'
         }`;
         btn.innerHTML = `
-          <span>${acc.badge || acc.icon} ${acc.label}</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/15">${unlocked ? (active ? '装着中' : '所持') : `🔒${acc.cost}pt`}</span>
+          <span class="truncate">${item.icon} ${item.label}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/15 shrink-0 ml-1">${unlocked ? (active ? '装着中' : '所持') : `🔒${item.cost}pt`}</span>
         `;
         btn.addEventListener('click', () => {
-          unlockOrSelect(acc.id, acc.cost, () => {
-            profile.custom.accessory = acc.id;
-            profile.custom.imageDataUrl = null;
+          unlockOrSelect(item.id, item.cost, () => {
+            profile.equippedByLibrarian[wardrobeTargetId] = item.id;
+            if (wardrobeTargetId === 'custom') {
+              profile.custom.accessory = item.id;
+              profile.custom.imageDataUrl = null;
+            }
           });
         });
         el.customAccessoryGrid.appendChild(btn);
       });
 
-      // 性格パーツ
+      // オリジナル司書の性格・語尾
       el.customPersonalityGrid.innerHTML = '';
       PERSONALITIES.forEach((per) => {
         const unlocked = isUnlocked(per.id);
@@ -1811,7 +2046,6 @@
         el.customPersonalityGrid.appendChild(btn);
       });
 
-      // 口癖・語尾パーツ
       el.customEndingGrid.innerHTML = '';
       ENDINGS.forEach((end) => {
         const unlocked = isUnlocked(end.id);
@@ -1831,6 +2065,28 @@
           });
         });
         el.customEndingGrid.appendChild(btn);
+      });
+
+      // 背景アイテム
+      el.customDecorGrid.innerHTML = '';
+      DECORS.forEach((dec) => {
+        const unlocked = isUnlocked(dec.id);
+        const active = (profile.custom.decor || 'fern') === dec.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs font-bold transition ${
+          active ? 'bg-[#223932] border-[#549C89] text-[#C8EFE3]' : unlocked ? 'bg-[#F7EEDB] border-[#8C6A43] text-[#2B1D12]' : 'bg-[#CBB388]/60 border-[#8C6A43]/60 text-[#5C3F24]'
+        }`;
+        btn.innerHTML = `
+          <span>${dec.icon} ${dec.label}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/15">${unlocked ? (active ? '設置中' : '所持') : `🔒${dec.cost}pt`}</span>
+        `;
+        btn.addEventListener('click', () => {
+          unlockOrSelect(dec.id, dec.cost, () => {
+            profile.custom.decor = dec.id;
+          });
+        });
+        el.customDecorGrid.appendChild(btn);
       });
     }
 
@@ -1917,6 +2173,18 @@
     }
 
     // ==================== イベント登録 ====================
+    el.toggleRubyBtn.addEventListener('click', () => {
+      profile.rubyEnabled = !profile.rubyEnabled;
+      applyRubyMode();
+      saveState();
+      showToast(profile.rubyEnabled ? '漢字にふりがなをつけるよ！' : 'ふりがなをかくしたよ');
+    });
+
+    el.shelfSortSelect.addEventListener('change', () => {
+      shelfSort = el.shelfSortSelect.value;
+      renderBookshelf();
+    });
+
     el.navRecordBtn.addEventListener('click', () => switchView('record'));
     el.navShelfBtn.addEventListener('click', () => switchView('shelf'));
     el.navCustomBtn.addEventListener('click', () => switchView('custom'));
@@ -1932,13 +2200,13 @@
     });
 
     el.useCustomLibrarianBtn.addEventListener('click', () => {
-      profile.selectedLibrarian = 'custom';
+      profile.selectedLibrarian = wardrobeTargetId;
       saveState();
       updateHeader();
       renderLibrarianSelector();
       switchView('record');
       startConversation(true);
-      showToast(`担当司書を「${getCustomLibrarianData().name}」に変更したよ！`);
+      showToast(`担当司書を「${getActiveLibrarian().name}」にしたよ！`);
     });
 
     el.uploadCustomImageBtn.addEventListener('click', () => el.customImageInput.click());
@@ -2023,6 +2291,7 @@
     el.closeScannerBtn.addEventListener('click', closeBarcodeScanner);
 
     loadState();
+    applyRubyMode();
     updateHeader();
     renderLibrarianSelector();
     startSceneAnimation();
