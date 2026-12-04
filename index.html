@@ -10,14 +10,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-night: #140F0B;
-      --panel-dark: rgba(24, 17, 12, 0.88);
-      --panel-border: #8C6A43;
+      --bg-deep: #0E0A07;
       --gold-soft: #F3C97B;
-      --gold-bright: #FFE3A3;
+      --gold-bright: #FFE7AD;
       --parchment: #FBF6EC;
       --ink-dark: #2B2118;
-      --emerald-accent: #3B826E;
     }
 
     * {
@@ -27,10 +24,10 @@
 
     body {
       font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-night);
+      background-color: var(--bg-deep);
       color: var(--parchment);
       margin: 0;
-      padding-bottom: 84px;
+      padding-bottom: 78px;
       overflow-x: hidden;
     }
 
@@ -41,96 +38,53 @@
       position: relative;
     }
 
-    /* 図書室の背景と光の演出 */
-    .library-stage {
+    /* 1枚絵としてつながるノベルステージ */
+    .novel-scene {
       position: relative;
-      border-radius: 22px;
+      width: 100%;
+      min-height: 520px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 2px solid rgba(217, 173, 102, 0.45);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(0, 0, 0, 0.55);
-      background: radial-gradient(circle at 68% 28%, rgba(255, 206, 120, 0.28), transparent 52%),
-                  linear-gradient(180deg, #241810 0%, #160F0A 65%, #0D0906 100%);
+      border: 1.5px solid rgba(243, 201, 123, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      background: #140D08;
     }
 
-    .bookshelf-backdrop {
-      position: absolute;
-      inset: 0;
-      opacity: 0.36;
-      background-image:
-        repeating-linear-gradient(
-          90deg,
-          rgba(92, 58, 32, 0.55) 0px,
-          rgba(92, 58, 32, 0.55) 14px,
-          rgba(42, 25, 14, 0.85) 14px,
-          rgba(42, 25, 14, 0.85) 26px
-        ),
-        repeating-linear-gradient(
-          180deg,
-          rgba(28, 17, 10, 0.9) 0px,
-          rgba(28, 17, 10, 0.9) 6px,
-          transparent 6px,
-          transparent 64px
-        );
-      pointer-events: none;
+    .pixel-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
-    .warm-light-beam {
-      position: absolute;
-      top: -20%;
-      left: 12%;
-      width: 75%;
-      height: 85%;
-      background: linear-gradient(155deg, rgba(255, 224, 150, 0.22) 0%, rgba(255, 180, 80, 0.05) 55%, transparent 100%);
-      transform: rotate(-8deg);
-      pointer-events: none;
+    /* 下部に自然に重なる半透明の会話ウィンドウ */
+    .novel-dialogue-overlay {
+      position: relative;
+      z-index: 10;
+      margin-top: -28px;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 12, 8, 0.78) 0%,
+        rgba(14, 10, 7, 0.92) 30%,
+        rgba(11, 8, 5, 0.96) 100%
+      );
+      backdrop-filter: blur(6px);
+      border-top: 1.5px solid rgba(243, 201, 123, 0.45);
+      padding: 14px 16px 18px;
     }
 
-    .dust-mote {
-      position: absolute;
-      border-radius: 9999px;
-      background: rgba(255, 229, 163, 0.75);
-      box-shadow: 0 0 8px rgba(255, 210, 115, 0.8);
-      animation: floatMote 7s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes floatMote {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
-      50% { transform: translateY(-14px) translateX(6px); opacity: 0.9; }
-    }
-
-    @keyframes breatheCharacter {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.012); }
-    }
-
-    .character-breathe {
-      animation: breatheCharacter 4.2s ease-in-out infinite;
-      transform-origin: bottom center;
-    }
-
-    .vn-window {
-      background: var(--panel-dark);
-      backdrop-filter: blur(8px);
-      border: 2px solid var(--panel-border);
-      border-radius: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-    }
-
-    .name-plate {
-      background: linear-gradient(90deg, #3B2718 0%, #5A3B22 100%);
-      border: 1.5px solid var(--gold-soft);
+    .speaker-badge {
+      background: linear-gradient(90deg, rgba(66, 42, 22, 0.95), rgba(42, 27, 15, 0.95));
+      border: 1px solid rgba(243, 201, 123, 0.7);
       color: var(--gold-bright);
     }
 
-    .choice-btn {
-      background: rgba(251, 246, 236, 0.08);
-      border: 1.5px solid rgba(243, 201, 123, 0.35);
+    .vn-choice {
+      background: rgba(251, 246, 236, 0.07);
+      border: 1px solid rgba(243, 201, 123, 0.32);
       color: var(--parchment);
-      transition: all 0.14s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
     }
 
-    .choice-btn:hover, .choice-btn:active {
+    .vn-choice:hover, .vn-choice:active {
       background: rgba(243, 201, 123, 0.2);
       border-color: var(--gold-bright);
       transform: translateY(-1px);
@@ -158,29 +112,29 @@
     }
 
     .animate-in {
-      animation: fadeSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 上部ステータスバー -->
-    <header class="sticky top-0 z-20 px-4 pt-3 pb-2 bg-[#140F0B]/90 backdrop-blur-md border-b border-[#3B2A1C]">
+    <!-- 上部ミニステータスバー -->
+    <header class="sticky top-0 z-20 px-4 pt-2.5 pb-2 bg-[#0E0A07]/85 backdrop-blur-md border-b border-white/10">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="text-base">🕯️</span>
-            <h1 class="text-sm font-black tracking-wider text-[#FFE3A3] truncate">ひみつの図書室</h1>
-            <span id="headerRankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3A281A] text-[#F3C97B] border border-[#8C6A43] whitespace-nowrap">見習い読書家</span>
+            <span class="text-sm">🕯️</span>
+            <h1 class="text-sm font-black tracking-wider text-[#FFE7AD] truncate">ひみつの図書室</h1>
+            <span id="headerRankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-[#F3C97B] border border-[#F3C97B]/30 whitespace-nowrap">見習い読書家</span>
           </div>
-          <p class="text-[10px] text-[#CBB89D] truncate mt-0.5">場所：図書室 秘密の閲覧席</p>
+          <p id="locationSubLabel" class="text-[10px] text-[#CBB89D] truncate">場所：図書室 秘密の閲覧席</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <div class="bg-[#231911] px-2.5 py-1 rounded-xl border border-[#6E5138] text-center">
+          <div class="bg-white/5 px-2.5 py-1 rounded-xl border border-[#F3C97B]/30 text-center">
             <div class="text-[9px] text-[#CBB89D] leading-none">しおりpt</div>
             <div id="headerPoints" class="text-xs font-black text-[#FFD27D] mt-0.5">0 pt</div>
           </div>
-          <div class="bg-[#182C26] px-2.5 py-1 rounded-xl border border-[#3B7866] text-center">
+          <div class="bg-white/5 px-2.5 py-1 rounded-xl border border-[#549C89]/40 text-center">
             <div class="text-[9px] text-[#BCE6DA] leading-none">よんだ本</div>
             <div id="headerBookCount" class="text-xs font-black text-white mt-0.5">0 さつ</div>
           </div>
@@ -189,58 +143,66 @@
     </header>
 
     <!-- メインコンテンツ -->
-    <main class="px-4 pt-3 space-y-3.5">
-      <!-- ==================== 1. 司書と向き合う画面（メイン） ==================== -->
-      <section id="viewRecord" class="space-y-3">
-        <!-- 司書切り替えタブ -->
+    <main class="px-3.5 pt-2.5 space-y-3.5">
+      <!-- ==================== 1. 司書と向き合う画面（1枚絵ノベル風） ==================== -->
+      <section id="viewRecord" class="space-y-2.5">
+        <!-- 司書切り替えバー -->
         <div id="librarianSelectorBar" class="grid grid-cols-4 gap-1.5"></div>
 
-        <!-- 司書が佇む図書室ステージ -->
-        <div class="library-stage">
-          <div class="bookshelf-backdrop"></div>
-          <div class="warm-light-beam"></div>
-          <div class="dust-mote w-1.5 h-1.5 top-8 left-12" style="animation-delay: 0s;"></div>
-          <div class="dust-mote w-2 h-2 top-20 right-16" style="animation-delay: 1.8s;"></div>
-          <div class="dust-mote w-1 h-1 bottom-28 left-24" style="animation-delay: 3.2s;"></div>
-          <div class="dust-mote w-1.5 h-1.5 top-14 left-1/2" style="animation-delay: 5s;"></div>
-
-          <!-- 上部の小さな状況バッジ -->
+        <!-- 1枚絵シーン＋半透明会話ウィンドウ -->
+        <div class="novel-scene">
+          <!-- 上部の小さな状況・リセット表示 -->
           <div class="relative z-10 flex items-center justify-between px-3.5 pt-3">
-            <span id="stageMoodTag" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/45 text-[#F3C97B] border border-[#8C6A43]/60">
-              ✨ 司書が あなたを 待っています
+            <span id="stageMoodTag" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#FFE7AD] border border-[#F3C97B]/35 backdrop-blur-sm">
+              🕯️ 司書が あなたを 待っています
             </span>
             <button
               type="button"
               id="restartConversationBtn"
-              class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/45 text-[#E5D5BE] border border-white/15 hover:border-[#F3C97B]"
+              class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#E6D6BE] border border-white/15 hover:border-[#F3C97B]"
             >
               最初から話す
             </button>
           </div>
 
-          <!-- 司書キャラクター表示エリア -->
-          <div id="characterStageArea" class="relative z-10 flex flex-col items-center justify-end pt-2 pb-3 min-h-[240px]"></div>
-        </div>
-
-        <!-- ノベルゲーム風 セリフ＆返答ウィンドウ -->
-        <div class="vn-window p-4 space-y-3 animate-in">
-          <div class="flex items-center justify-between gap-2">
-            <span id="speakerNamePlate" class="name-plate text-xs font-black px-3 py-1 rounded-full">
-              おすみ
-            </span>
-            <span id="stepProgressBadge" class="text-[11px] font-bold text-[#D9C3A3]">
-              おはなしの はじまり
-            </span>
+          <!-- 1枚絵の背景＆ドット絵司書キャンバス -->
+          <div class="relative w-full h-[270px] flex items-end justify-center -mt-4">
+            <canvas
+              id="sceneCanvas"
+              width="270"
+              height="180"
+              class="pixel-canvas w-full h-full object-cover"
+            ></canvas>
+            <div
+              id="customUserImageOverlay"
+              class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 w-36 h-36 rounded-2xl overflow-hidden border-2 border-[#F3C97B] shadow-[0_10px_24px_rgba(0,0,0,0.8)] bg-[#1B120C]"
+            ></div>
           </div>
 
-          <!-- 司書のいまのセリフ -->
-          <div id="librarianDialogueText" class="text-sm leading-relaxed text-[#FBF6EC] min-h-[56px] whitespace-pre-wrap"></div>
+          <!-- 半透明の会話ウィンドウ（1枚絵の下部に重なる） -->
+          <div class="novel-dialogue-overlay space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="speakerNamePlate" class="speaker-badge text-xs font-black px-3 py-1 rounded-full">
+                おすみ
+              </span>
+              <span id="stepProgressBadge" class="text-[11px] font-bold text-[#D9C3A3]">
+                1 / 5 本のタイトル
+              </span>
+            </div>
 
-          <!-- 自分の直前の返事（あれば小さく表示） -->
-          <div id="lastUserReplyBar" class="hidden text-[11px] text-[#9ED4C4] bg-[#132620]/80 border border-[#2E5E50] rounded-xl px-3 py-1.5"></div>
+            <!-- 司書のセリフ（タップで全文即表示） -->
+            <div
+              id="librarianDialogueText"
+              title="タップで全文を表示"
+              class="text-sm leading-relaxed text-[#FBF6EC] min-h-[68px] whitespace-pre-wrap cursor-pointer"
+            ></div>
 
-          <!-- ステップごとの選択肢・入力エリア -->
-          <div id="stepInputArea" class="pt-2 border-t border-white/10 space-y-2.5"></div>
+            <!-- あなたの直前の返事 -->
+            <div id="lastUserReplyBar" class="hidden text-[11px] text-[#A8DEC9] bg-black/35 border border-[#3B826E]/40 rounded-lg px-2.5 py-1"></div>
+
+            <!-- 選択肢・入力エリア -->
+            <div id="stepInputArea" class="pt-2 border-t border-white/15 space-y-2 animate-in"></div>
+          </div>
         </div>
       </section>
 
@@ -346,7 +308,7 @@
                 id="resetCustomImageBtn"
                 class="py-2 px-3 rounded-xl bg-[#F2ECE1] text-xs font-bold text-[#6E5D4F]"
               >
-                立ち絵に戻す
+                ドット絵に戻す
               </button>
             </div>
           </div>
@@ -370,12 +332,12 @@
     </main>
 
     <!-- 下部ナビゲーション -->
-    <nav class="fixed bottom-0 left-0 right-0 z-20 bg-[#140F0B]/95 backdrop-blur-md border-t border-[#3E2C1D]">
+    <nav class="fixed bottom-0 left-0 right-0 z-20 bg-[#0E0A07]/95 backdrop-blur-md border-t border-white/10">
       <div class="max-w-[540px] mx-auto grid grid-cols-3 p-2 gap-1.5">
         <button
           type="button"
           id="navRecordBtn"
-          class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#263F37] text-[#C8EFE3] border border-[#549C89] transition"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#223932] text-[#C8EFE3] border border-[#549C89] transition"
         >
           <span class="text-base leading-none mb-0.5">🕯️</span>
           <span>司書と話す</span>
@@ -383,7 +345,7 @@
         <button
           type="button"
           id="navShelfBtn"
-          class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#221810] text-[#CBB89D] border border-transparent transition"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#1C140E] text-[#CBB89D] border border-transparent transition"
         >
           <span class="text-base leading-none mb-0.5">📚</span>
           <span>マイ本棚</span>
@@ -391,7 +353,7 @@
         <button
           type="button"
           id="navCustomBtn"
-          class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#221810] text-[#CBB89D] border border-transparent transition"
+          class="flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#1C140E] text-[#CBB89D] border border-transparent transition"
         >
           <span class="text-base leading-none mb-0.5">🤖</span>
           <span>司書カスタム</span>
@@ -401,7 +363,7 @@
   </div>
 
   <!-- 感想文下書き＆引き継ぎ書き出しモーダル -->
-  <div id="modalBackdrop" class="hidden fixed inset-0 z-40 bg-black/65 flex items-center justify-center p-4 text-[#2E2924]">
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-40 bg-black/70 flex items-center justify-center p-4 text-[#2E2924]">
     <div class="bg-white border-2 border-[#4A3525] rounded-2xl max-w-[480px] w-full p-4 space-y-3 shadow-xl max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-[#E5D9C5] pb-2">
         <h3 id="modalTitle" class="font-black text-base text-[#4A3525]">感想文の下書き</h3>
@@ -451,7 +413,7 @@
   <!-- トースト通知 -->
   <div
     id="toast"
-    class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#1F4E42] text-white px-5 py-2.5 rounded-full font-bold text-xs shadow-lg border-2 border-[#9EC8BC] whitespace-nowrap"
+    class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-[#1F4E42] text-white px-5 py-2.5 rounded-full font-bold text-xs shadow-lg border-2 border-[#9EC8BC] whitespace-nowrap"
   ></div>
 
   <script>
@@ -522,13 +484,15 @@
         role: '執事クロウサギ',
         emoji: '🐰',
         badge: '🎩',
-        greet: 'お帰りなさいませ、若き読書家さま。\n灯りをともして、あなたをお待ちしておりましたよ。本日も素敵な一冊と出会われたのでございますね。',
-        askTitle: 'まずは、お読みになった本の「タイトル」をお教えいただけますでしょうか？',
-        askGenre: 'ありがとうございます。そのご本は、どの「ジャンル」に近いでしょうか？',
-        askEmotion: 'なるほど、素晴らしいご選択でございます。読み終えたとき、お心はどのように動きましたか？',
-        askQ1: '【はじめの質問】このご本を手に取られた「きっかけ」をお聞かせ願えますか？',
-        askQ3: '【おわりの質問】このご本を読んで、新しく気づいたことや「これからやってみたいこと」はございますか？',
-        complete: 'お見事でございます！お話くださった内容から、読書感想文の下書きをお作りいたしました。マイ本棚へ大切に保管いたしますね。'
+        greets: [
+          'お帰りなさいませ、若き読書家さま。\n灯りをともして、あなたをお待ちしておりましたよ。',
+          '今宵も静かな書庫で、あなたのお声を待っておりました。\n素敵な一冊と出会われたのでございますね。',
+          'おや、お帰りなさいませ。\nわたくし「おすみ」、いつでもお話をお伺いする準備ができておりますよ。'
+        ],
+        titlePrompts: [
+          'よろしければ、そのご本の「タイトル」をお教えいただけますでしょうか？',
+          'まずは、どのようなご本をお読みになったか「タイトル」を教えてくださいませ。'
+        ]
       },
       minerva: {
         id: 'minerva',
@@ -536,13 +500,14 @@
         role: '物知りフクロウ',
         emoji: '🦉',
         badge: '🔮',
-        greet: 'ほう、よく来たのう！\nこの静かな書庫で、君がどんな物語や知恵を持ち帰ってくれたのか、わしはずっと楽しみにしておったぞ。',
-        askTitle: 'まず最初に、君が読んだ本の「タイトル」を教えてくれんかのう？',
-        askGenre: 'ふむふむ。その本は、どの「ジャンル」に分類される本じゃな？',
-        askEmotion: 'ほう、興味深い！読み終わったあと、どんな気持ちになったかスタンプで教えておくれ。',
-        askQ1: '【はじめの質問】そもそも、どうしてその本を読んでみようと思ったのじゃ？',
-        askQ3: '【おわりの質問】その本から得た発見や、これからの自分に活かしたいことは何かあるかのう？',
-        complete: 'すばらしい観察眼じゃ！君の言葉をまとめて感想文のタネを作っておいたぞ。次の本との出会いも楽しみにしておるぞい！'
+        greets: [
+          'ほう、よく来たのう！\nこの静かな書庫で、君がどんな物語を持ち帰ってくれたのか楽しみにしておったぞ。',
+          'おや、足音が聞こえたぞい。\nまたひとつ、新しい知恵の扉を開いてきたようじゃのう。'
+        ],
+        titlePrompts: [
+          'まずは最初に、その本の「タイトル」を教えてくれんかのう？',
+          'どの本と語り合ってきたのか、「タイトル」を聞かせておくれ。'
+        ]
       },
       mashiro: {
         id: 'mashiro',
@@ -550,53 +515,22 @@
         role: '元気な白ウサギ',
         emoji: '🐇',
         badge: '✨',
-        greet: 'やっほー！おかえり！\n待ってたよ〜！いい顔してるってことは、面白い本を読んできたんでしょ？ふたりでおしゃべりしながら記録しよう！',
-        askTitle: 'まずは読んだ本の「タイトル」を教えて！',
-        askGenre: 'いいね〜！その本はどの「ジャンル」かな？',
-        askEmotion: 'わくわく！読み終わったあと、どんな気持ちになった？いちばん近いものをえらんでね！',
-        askQ1: '【はじめの質問】その本をえらんだ理由やきっかけを教えてくれる？',
-        askQ3: '【おわりの質問】この本を読んで、新しく知ったことや「やってみたい！」と思ったことはある？',
-        complete: 'バッチリ！すごくいい感想になったね！下書きもまとめておいたから、いつでも本棚から見返してね！'
+        greets: [
+          'やっほー！おかえり！\n待ってたよ〜！いい顔してるってことは、面白い本を読んできたんでしょ？',
+          'おっ、来たね〜！\nどんな本と出会ったのか、さっそくおしゃべりしようよ！'
+        ],
+        titlePrompts: [
+          'まずは読んだ本の「タイトル」を教えて！',
+          'どんなお話だったか、まずは「タイトル」から聞かせてね！'
+        ]
       }
     };
 
     const PERSONALITIES = [
-      {
-        id: 'hot',
-        label: '熱血スポ根',
-        emoji: '🔥',
-        cost: 0,
-        greet: 'よっしゃあ！今日も本を読み切ったな！その熱い読書魂、全力で記録するぞ',
-        praise: '最高だぜ！その場面に目をつけるとは、さすがだな',
-        done: '完璧な記録が完成したぞ！次の本にも全力アタックだ'
-      },
-      {
-        id: 'funny',
-        label: 'おふざけユーモア',
-        emoji: '🤪',
-        cost: 10,
-        greet: 'おっと〜？なんだか名作のニオイがプンプンするぞ〜？さあ白状しなさい',
-        praise: 'むむっ、そこをえらぶとはセンスの塊ですな〜',
-        done: 'ジャジャーン！名作レポートの完成でござる〜'
-      },
-      {
-        id: 'fluffy',
-        label: 'ゆるふわのんびり',
-        emoji: '☁️',
-        cost: 20,
-        greet: 'ふわぁ〜、おかえりなさい〜。きょうもすてきな本と出会えたんだね〜',
-        praise: 'うんうん、その気持ち、とってもよくわかるよ〜',
-        done: 'ほっこりすてきな記録ができたね〜。ゆっくり休んでね〜'
-      },
-      {
-        id: 'cool',
-        label: 'クールミステリアス',
-        emoji: '🌙',
-        cost: 30,
-        greet: '……待っていたよ。君が見つけた新しい物語、静かに聞かせてもらおうか',
-        praise: '……悪くない視点だ。核心をついているな',
-        done: '記録は完了した。……また次のページを開いたら、ここへ来るといい'
-      }
+      { id: 'hot', label: '熱血スポ根', emoji: '🔥', cost: 0, greet: 'よっしゃあ！今日も本を読み切ったな！熱い読書魂、全力で受け止めるぞ', praise: '最高だぜ！その場面に目をつけるとは、さすがだな', done: '完璧な記録が完成したぞ！次の本にも全力アタックだ' },
+      { id: 'funny', label: 'おふざけユーモア', emoji: '🤪', cost: 10, greet: 'おっと〜？なんだか名作のニオイがプンプンするぞ〜？さあ教えておくれ', praise: 'むむっ、そこをえらぶとはセンスの塊ですな〜', done: 'ジャジャーン！名作レポートの完成でござる〜' },
+      { id: 'fluffy', label: 'ゆるふわのんびり', emoji: '☁️', cost: 20, greet: 'ふわぁ〜、おかえりなさい〜。きょうもすてきな本と出会えたんだね〜', praise: 'うんうん、その気持ち、とってもよくわかるよ〜', done: 'ほっこりすてきな記録ができたね〜。ゆっくり休んでね〜' },
+      { id: 'cool', label: 'クールミステリアス', emoji: '🌙', cost: 30, greet: '……待っていたよ。君が見つけた新しい物語、静かに聞かせてもらおうか', praise: '……悪くない視点だ。核心をついているな', done: '記録は完了した。……また次のページを開いたら、ここへ来るといい' }
     ];
 
     const ENDINGS = [
@@ -639,7 +573,9 @@
 
     let chatStep = 0;
     let draftBook = { title: '', author: '', isbn: '', genre: 'story', emotion: 'dokidoki', q1: '', q2: '', q3: '' };
-    let lastUserReply = '';
+    let fullDialogueText = '';
+    let typewriterTimer = null;
+    let animFrameId = null;
     let shelfGenre = 'ALL';
     let shelfEmotion = 'ALL';
     let scannerStream = null;
@@ -658,7 +594,8 @@
       librarianSelectorBar: document.getElementById('librarianSelectorBar'),
       stageMoodTag: document.getElementById('stageMoodTag'),
       restartConversationBtn: document.getElementById('restartConversationBtn'),
-      characterStageArea: document.getElementById('characterStageArea'),
+      sceneCanvas: document.getElementById('sceneCanvas'),
+      customUserImageOverlay: document.getElementById('customUserImageOverlay'),
       speakerNamePlate: document.getElementById('speakerNamePlate'),
       stepProgressBadge: document.getElementById('stepProgressBadge'),
       librarianDialogueText: document.getElementById('librarianDialogueText'),
@@ -695,6 +632,10 @@
       closeScannerBtn: document.getElementById('closeScannerBtn'),
       toast: document.getElementById('toast')
     };
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
 
     function loadState() {
       try {
@@ -758,14 +699,19 @@
         role: 'オリジナル司書',
         emoji: a.icon,
         badge: a.badge,
+        accessoryId: a.id,
         imageDataUrl: profile.custom.imageDataUrl,
-        greet: `${p.greet}${e.suffix}\nぼく「${name}」が きみの読書をしっかりサポートする${e.suffix}`,
-        askTitle: `まずは、読んだ本の「タイトル」を教えてほしい${e.suffix}`,
-        askGenre: `オーケー！その本は どの「ジャンル」の本かな？教えて${e.suffix}`,
-        askEmotion: `${p.praise}${e.suffix} 読み終わったとき、どんな気持ちになったかスタンプで教えて${e.suffix}`,
-        askQ1: `【はじめの質問】その本をえらんだ「きっかけ」を教えて${e.suffix}`,
-        askQ3: `【おわりの質問】この本を読んで、新しくわかったことや「やってみたいこと」はあるかな？教えて${e.suffix}`,
-        complete: `${p.done}${e.suffix} 感想文の下書きもバッチリまとめたから、マイ本棚を見てみて${e.suffix}`
+        greets: [
+          `${p.greet}${e.suffix}\nぼく「${name}」が きみの読書をしっかりサポートする${e.suffix}`,
+          `やあ、待ってた${e.suffix} 「${name}」と 今日の本のお話をしよう${e.suffix}`
+        ],
+        titlePrompts: [
+          `まずは、読んだ本の「タイトル」を教えてほしい${e.suffix}`,
+          `どの本を読んだのか、「タイトル」を教えて${e.suffix}`
+        ],
+        praise: p.praise,
+        endingSuffix: e.suffix,
+        done: p.done
       };
     }
 
@@ -774,137 +720,351 @@
       return BUILTIN_LIBRARIANS[profile.selectedLibrarian] || BUILTIN_LIBRARIANS.osumi;
     }
 
-    function renderCharacterIllustration(lib) {
-      if (lib.id === 'custom' && lib.imageDataUrl) {
-        return `
-          <div class="character-breathe relative flex flex-col items-center">
-            <div class="w-40 h-40 rounded-3xl overflow-hidden border-2 border-[#F3C97B]/80 shadow-[0_12px_28px_rgba(0,0,0,0.75)] bg-[#231810]">
-              <img src="${lib.imageDataUrl}" alt="${escapeHTML(lib.name)}" class="w-full h-full object-cover" />
-            </div>
-            <div class="mt-2 px-3 py-0.5 rounded-full bg-black/55 border border-[#8C6A43]/60 text-[11px] font-bold text-[#FFE3A3]">
-              ${escapeHTML(lib.name)}（${escapeHTML(lib.role)}）
-            </div>
-          </div>
-        `;
-      }
+    // ==================== 精細ドット絵シーン描画 ====================
+    const sparkles = Array.from({ length: 18 }, (_, i) => ({
+      x: ((i * 37) % 250) + 10,
+      y: ((i * 23) % 120) + 12,
+      phase: i * 0.7,
+      size: i % 3 === 0 ? 2 : 1
+    }));
 
-      if (lib.id === 'osumi') {
-        return `
-          <div class="character-breathe flex flex-col items-center select-none">
-            <svg width="168" height="196" viewBox="0 0 168 196" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="おすみの立ち絵">
-              <!-- 後ろの影・光の輪 -->
-              <ellipse cx="84" cy="184" rx="46" ry="8" fill="rgba(0,0,0,0.55)" />
-              <!-- 長い黒うさぎの耳 -->
-              <path d="M58 62 C44 16, 56 4, 68 48 Z" fill="#232026" stroke="#4A4252" stroke-width="2" />
-              <path d="M60 56 C52 24, 58 16, 65 48 Z" fill="#6E4B5E" opacity="0.65" />
-              <path d="M110 62 C124 16, 112 4, 100 48 Z" fill="#232026" stroke="#4A4252" stroke-width="2" />
-              <path d="M108 56 C116 24, 110 16, 103 48 Z" fill="#6E4B5E" opacity="0.65" />
-              <!-- 執事コート・体 -->
-              <path d="M44 182 L50 112 Q84 102 118 112 L124 182 Z" fill="#1D1B22" stroke="#5A4A38" stroke-width="2" />
-              <!-- 白いシャツ＆リボンタイ -->
-              <polygon points="84,114 70,148 84,162 98,148" fill="#F6EFE2" />
-              <path d="M72 120 L84 128 L96 120 L92 134 L84 129 L76 134 Z" fill="#C98A3C" />
-              <!-- 顔 -->
-              <ellipse cx="84" cy="84" rx="28" ry="24" fill="#26232B" stroke="#5E5266" stroke-width="2" />
-              <!-- 瞳（金色の光） -->
-              <ellipse cx="73" cy="84" rx="4.5" ry="5.5" fill="#FFE08A" />
-              <circle cx="74" cy="83" r="1.8" fill="#1A140E" />
-              <ellipse cx="95" cy="84" rx="4.5" ry="5.5" fill="#FFE08A" />
-              <circle cx="96" cy="83" r="1.8" fill="#1A140E" />
-              <!-- 鼻・口元 -->
-              <polygon points="84,90 81,93 87,93" fill="#E89AA8" />
-              <path d="M78 96 Q81 100 84 96 Q87 100 90 96" stroke="#D9C8B4" stroke-width="1.8" fill="none" stroke-linecap="round" />
-              <!-- 手に持った本 -->
-              <rect x="64" y="138" width="40" height="28" rx="4" fill="#5A3622" stroke="#E5B567" stroke-width="1.8" />
-              <line x1="84" y1="138" x2="84" y2="166" stroke="#E5B567" stroke-width="1.5" />
-            </svg>
-            <div class="mt-0.5 px-3 py-0.5 rounded-full bg-black/55 border border-[#8C6A43]/60 text-[11px] font-bold text-[#FFE3A3]">
-              おすみ（執事クロウサギ）
-            </div>
-          </div>
-        `;
-      }
-
-      if (lib.id === 'minerva') {
-        return `
-          <div class="character-breathe flex flex-col items-center select-none">
-            <svg width="168" height="196" viewBox="0 0 168 196" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ミネルバの立ち絵">
-              <ellipse cx="84" cy="184" rx="46" ry="8" fill="rgba(0,0,0,0.55)" />
-              <!-- 羽角（耳羽） -->
-              <polygon points="52,58 42,34 66,48" fill="#6E4B32" stroke="#A67B52" stroke-width="1.8" />
-              <polygon points="116,58 126,34 102,48" fill="#6E4B32" stroke="#A67B52" stroke-width="1.8" />
-              <!-- フクロウの体・マント -->
-              <ellipse cx="84" cy="128" rx="38" ry="52" fill="#543927" stroke="#A67B52" stroke-width="2" />
-              <ellipse cx="84" cy="136" rx="25" ry="36" fill="#EBD9BC" />
-              <!-- 顔・大きな瞳 -->
-              <ellipse cx="84" cy="78" rx="30" ry="25" fill="#6A4832" stroke="#C49A6C" stroke-width="2" />
-              <circle cx="71" cy="78" r="10" fill="#FFF8E7" stroke="#3A2518" stroke-width="2" />
-              <circle cx="97" cy="78" r="10" fill="#FFF8E7" stroke="#3A2518" stroke-width="2" />
-              <circle cx="72" cy="78" r="4.5" fill="#23160E" />
-              <circle cx="96" cy="78" r="4.5" fill="#23160E" />
-              <circle cx="73.5" cy="76.5" r="1.5" fill="#FFFFFF" />
-              <circle cx="97.5" cy="76.5" r="1.5" fill="#FFFFFF" />
-              <!-- くちばし -->
-              <polygon points="84,82 78,91 90,91" fill="#E59A3C" />
-            </svg>
-            <div class="mt-0.5 px-3 py-0.5 rounded-full bg-black/55 border border-[#8C6A43]/60 text-[11px] font-bold text-[#FFE3A3]">
-              ミネルバ（物知りフクロウ）
-            </div>
-          </div>
-        `;
-      }
-
-      if (lib.id === 'mashiro') {
-        return `
-          <div class="character-breathe flex flex-col items-center select-none">
-            <svg width="168" height="196" viewBox="0 0 168 196" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ましろの立ち絵">
-              <ellipse cx="84" cy="184" rx="46" ry="8" fill="rgba(0,0,0,0.55)" />
-              <!-- 白うさぎの耳 -->
-              <path d="M58 62 C46 14, 60 4, 70 50 Z" fill="#FBF7F0" stroke="#C7B9A5" stroke-width="2" />
-              <path d="M60 56 C53 22, 60 15, 66 50 Z" fill="#F4B8C4" opacity="0.75" />
-              <path d="M110 62 C122 14, 108 4, 98 50 Z" fill="#FBF7F0" stroke="#C7B9A5" stroke-width="2" />
-              <path d="M108 56 C115 22, 108 15, 102 50 Z" fill="#F4B8C4" opacity="0.75" />
-              <!-- 元気なケープ・服 -->
-              <path d="M46 182 L54 112 Q84 104 114 112 L122 182 Z" fill="#2F6F5E" stroke="#78C2AD" stroke-width="2" />
-              <path d="M56 114 Q84 134 112 114 L106 136 Q84 148 62 136 Z" fill="#FBF7F0" />
-              <!-- 顔 -->
-              <ellipse cx="84" cy="84" rx="28" ry="24" fill="#FCF8F2" stroke="#C7B9A5" stroke-width="2" />
-              <ellipse cx="73" cy="84" rx="4.2" ry="5.5" fill="#2E3A36" />
-              <circle cx="74.2" cy="82.2" r="1.7" fill="#FFFFFF" />
-              <ellipse cx="95" cy="84" rx="4.2" ry="5.5" fill="#2E3A36" />
-              <circle cx="96.2" cy="82.2" r="1.7" fill="#FFFFFF" />
-              <ellipse cx="64" cy="91" rx="5" ry="3" fill="#F5A9B8" opacity="0.65" />
-              <ellipse cx="104" cy="91" rx="5" ry="3" fill="#F5A9B8" opacity="0.65" />
-              <path d="M78 94 Q84 101 90 94" stroke="#4A3525" stroke-width="2" fill="none" stroke-linecap="round" />
-            </svg>
-            <div class="mt-0.5 px-3 py-0.5 rounded-full bg-black/55 border border-[#8C6A43]/60 text-[11px] font-bold text-[#FFE3A3]">
-              ましろ（元気な白ウサギ）
-            </div>
-          </div>
-        `;
-      }
-
-      // オリジナル司書（ロボ姿＋かざりパーツ）
-      return `
-        <div class="character-breathe flex flex-col items-center select-none">
-          <div class="relative flex flex-col items-center">
-            ${lib.badge ? `<div class="text-2xl -mb-2 z-10">${lib.badge}</div>` : ''}
-            <div class="w-28 h-28 rounded-3xl bg-gradient-to-b from-[#3A322C] to-[#211B17] border-2 border-[#D98A2B] flex flex-col items-center justify-center shadow-[0_10px_24px_rgba(0,0,0,0.65)]">
-              <div class="flex gap-4 mb-2">
-                <span class="w-4 h-4 rounded-full bg-[#7DF9FF] shadow-[0_0_10px_#7DF9FF]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#7DF9FF] shadow-[0_0_10px_#7DF9FF]"></span>
-              </div>
-              <div class="w-12 h-2 rounded-full bg-[#F3C97B]/80"></div>
-            </div>
-            <div class="w-20 h-10 rounded-b-2xl bg-[#2B241F] border-x-2 border-b-2 border-[#8C6A43]"></div>
-          </div>
-          <div class="mt-1.5 px-3 py-0.5 rounded-full bg-black/55 border border-[#8C6A43]/60 text-[11px] font-bold text-[#FFE3A3]">
-            ${escapeHTML(lib.name)}（${escapeHTML(lib.role)}）
-          </div>
-        </div>
-      `;
+    function drawPx(ctx, x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
     }
 
+    function drawLibraryBackground(ctx, timeSec) {
+      // 深い書庫のグラデーション（ドット段差風）
+      const bands = ['#120B07', '#19100A', '#22150D', '#2A1A10', '#1D120B', '#110A06'];
+      const bandH = 180 / bands.length;
+      bands.forEach((col, i) => drawPx(ctx, 0, i * bandH, 270, bandH + 1, col));
+
+      // 高い書棚と本たち
+      const shelfRows = [14, 54, 94];
+      const bookColors = ['#6E2C23', '#2D4F45', '#7A5424', '#394669', '#5A3A28', '#8A6228'];
+      shelfRows.forEach((sy, rIdx) => {
+        drawPx(ctx, 8, sy + 24, 254, 4, '#3B2314');
+        for (let bx = 14, i = 0; bx < 248; i++) {
+          const bw = 5 + ((i * 3 + rIdx) % 5);
+          const bh = 14 + ((i * 5 + rIdx * 2) % 8);
+          const col = bookColors[(i + rIdx * 2) % bookColors.length];
+          drawPx(ctx, bx, sy + 24 - bh, bw, bh, col);
+          if (i % 3 === 0) drawPx(ctx, bx + 1, sy + 24 - bh + 2, bw - 2, 1, '#E6BE73');
+          bx += bw + 1;
+        }
+      });
+
+      // 中央奥の暖かい光のアーチ（幻想的な灯り）
+      for (let ly = 10; ly < 145; ly += 2) {
+        const spread = Math.max(10, 42 - Math.abs(ly - 65) * 0.28);
+        const alpha = Math.max(0.03, 0.16 - Math.abs(ly - 65) * 0.0012);
+        ctx.fillStyle = `rgba(255, 206, 118, ${alpha.toFixed(3)})`;
+        ctx.fillRect(Math.floor(135 - spread), ly, Math.floor(spread * 2), 2);
+      }
+
+      // 揺らめくロウソクの灯り（左右）
+      const flicker = Math.sin(timeSec * 6) > 0 ? 1 : 0;
+      drawPx(ctx, 32, 118, 6, 18, '#E8DEC8');
+      drawPx(ctx, 34, 112 - flicker, 2, 5, '#FFE89E');
+      drawPx(ctx, 33, 114 - flicker, 4, 3, '#FF9E3D');
+
+      drawPx(ctx, 232, 118, 6, 18, '#E8DEC8');
+      drawPx(ctx, 234, 113 + flicker, 2, 5, '#FFE89E');
+      drawPx(ctx, 233, 115 + flicker, 4, 3, '#FF9E3D');
+
+      // 漂う光の粒
+      sparkles.forEach((sp) => {
+        const yy = sp.y + Math.sin(timeSec * 1.4 + sp.phase) * 4;
+        const bright = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * 2.2 + sp.phase));
+        ctx.fillStyle = `rgba(255, 228, 155, ${bright.toFixed(2)})`;
+        ctx.fillRect(Math.floor(sp.x), Math.floor(yy), sp.size, sp.size);
+      });
+    }
+
+    function drawOsumiSprite(ctx, cx, baseY, bob) {
+      const y = baseY + bob;
+      // 長い黒うさぎの耳（左・右）
+      drawPx(ctx, cx - 13, y - 78, 6, 28, '#232029');
+      drawPx(ctx, cx - 12, y - 75, 4, 22, '#352F3D');
+      drawPx(ctx, cx - 11, y - 72, 2, 16, '#7D5267');
+
+      drawPx(ctx, cx + 7, y - 78, 6, 28, '#232029');
+      drawPx(ctx, cx + 8, y - 75, 4, 22, '#352F3D');
+      drawPx(ctx, cx + 9, y - 72, 2, 16, '#7D5267');
+
+      // 執事燕尾服・体
+      drawPx(ctx, cx - 16, y - 42, 32, 42, '#1B1921');
+      drawPx(ctx, cx - 19, y - 20, 6, 20, '#141218');
+      drawPx(ctx, cx + 13, y - 20, 6, 20, '#141218');
+      // シャツと金色のリボンタイ
+      drawPx(ctx, cx - 6, y - 41, 12, 22, '#F5EDE0');
+      drawPx(ctx, cx - 7, y - 39, 14, 4, '#D99B38');
+      drawPx(ctx, cx - 2, y - 37, 4, 6, '#FFE39E');
+
+      // 頭・顔
+      drawPx(ctx, cx - 15, y - 54, 30, 16, '#26232E');
+      drawPx(ctx, cx - 13, y - 56, 26, 18, '#2B2734');
+      // ほっぺのハイライト
+      drawPx(ctx, cx - 11, y - 44, 4, 2, '#594A5E');
+      drawPx(ctx, cx + 7, y - 44, 4, 2, '#594A5E');
+
+      // 瞳（金色の光）
+      drawPx(ctx, cx - 9, y - 48, 4, 5, '#FFD97D');
+      drawPx(ctx, cx - 8, y - 48, 2, 2, '#FFFDF5');
+      drawPx(ctx, cx + 5, y - 48, 4, 5, '#FFD97D');
+      drawPx(ctx, cx + 6, y - 48, 2, 2, '#FFFDF5');
+
+      // 鼻と口元
+      drawPx(ctx, cx - 1, y - 43, 2, 2, '#E89AA8');
+      drawPx(ctx, cx - 4, y - 40, 3, 1, '#D8C7B2');
+      drawPx(ctx, cx + 1, y - 40, 3, 1, '#D8C7B2');
+
+      // 手に抱えた革装丁の本
+      drawPx(ctx, cx - 10, y - 22, 20, 13, '#6B3E26');
+      drawPx(ctx, cx - 9, y - 21, 18, 11, '#F5EAD6');
+      drawPx(ctx, cx - 1, y - 21, 2, 11, '#8C583A');
+    }
+
+    function drawMinervaSprite(ctx, cx, baseY, bob) {
+      const y = baseY + bob;
+      // 羽角
+      drawPx(ctx, cx - 16, y - 62, 6, 8, '#69462E');
+      drawPx(ctx, cx + 10, y - 62, 6, 8, '#69462E');
+
+      // フクロウの体とマント
+      drawPx(ctx, cx - 18, y - 42, 36, 42, '#4E3322');
+      drawPx(ctx, cx - 12, y - 34, 24, 30, '#E8D5B7');
+      // 羽の模様
+      drawPx(ctx, cx - 8, y - 24, 4, 2, '#9E7B56');
+      drawPx(ctx, cx + 4, y - 24, 4, 2, '#9E7B56');
+      drawPx(ctx, cx - 6, y - 16, 4, 2, '#9E7B56');
+      drawPx(ctx, cx + 2, y - 16, 4, 2, '#9E7B56');
+
+      // 顔と大きな知的な瞳
+      drawPx(ctx, cx - 16, y - 55, 32, 18, '#6E4A32');
+      drawPx(ctx, cx - 12, y - 51, 8, 8, '#FFF9EB');
+      drawPx(ctx, cx + 4, y - 51, 8, 8, '#FFF9EB');
+      drawPx(ctx, cx - 10, y - 49, 4, 4, '#24160E');
+      drawPx(ctx, cx + 6, y - 49, 4, 4, '#24160E');
+      drawPx(ctx, cx - 9, y - 50, 2, 2, '#FFFFFF');
+      drawPx(ctx, cx + 7, y - 50, 2, 2, '#FFFFFF');
+
+      // くちばし
+      drawPx(ctx, cx - 2, y - 44, 4, 4, '#E89B38');
+    }
+
+    function drawMashiroSprite(ctx, cx, baseY, bob) {
+      const y = baseY + bob;
+      // 白うさぎの耳
+      drawPx(ctx, cx - 13, y - 78, 6, 28, '#FAF5EC');
+      drawPx(ctx, cx - 11, y - 73, 2, 17, '#F2B3C2');
+      drawPx(ctx, cx + 7, y - 78, 6, 28, '#FAF5EC');
+      drawPx(ctx, cx + 9, y - 73, 2, 17, '#F2B3C2');
+
+      // 服（エメラルド＆白襟）
+      drawPx(ctx, cx - 15, y - 41, 30, 41, '#2E6F5E');
+      drawPx(ctx, cx - 10, y - 41, 20, 8, '#FAF5EC');
+
+      // 顔
+      drawPx(ctx, cx - 15, y - 55, 30, 17, '#FCF8F2');
+      drawPx(ctx, cx - 13, y - 56, 26, 18, '#FCF8F2');
+
+      // 瞳とほっぺ
+      drawPx(ctx, cx - 9, y - 48, 4, 5, '#273833');
+      drawPx(ctx, cx - 8, y - 48, 2, 2, '#FFFFFF');
+      drawPx(ctx, cx + 5, y - 48, 4, 5, '#273833');
+      drawPx(ctx, cx + 6, y - 48, 2, 2, '#FFFFFF');
+
+      drawPx(ctx, cx - 12, y - 42, 4, 2, '#F4A6B8');
+      drawPx(ctx, cx + 8, y - 42, 4, 2, '#F4A6B8');
+      drawPx(ctx, cx - 3, y - 40, 6, 2, '#5A3E2B');
+    }
+
+    function drawCustomRobotSprite(ctx, cx, baseY, bob, lib) {
+      const y = baseY + bob;
+      // アンテナ
+      drawPx(ctx, cx - 1, y - 66, 2, 8, '#D99B38');
+      drawPx(ctx, cx - 3, y - 69, 6, 4, '#FFE39E');
+
+      // ロボボディ・頭
+      drawPx(ctx, cx - 15, y - 56, 30, 22, '#3C342E');
+      drawPx(ctx, cx - 13, y - 54, 26, 18, '#544940');
+      // バイザー・光る目
+      drawPx(ctx, cx - 10, y - 48, 20, 7, '#181412');
+      drawPx(ctx, cx - 7, y - 46, 4, 3, '#7DF9FF');
+      drawPx(ctx, cx + 3, y - 46, 4, 3, '#7DF9FF');
+
+      // 胴体
+      drawPx(ctx, cx - 13, y - 32, 26, 32, '#332C27');
+      drawPx(ctx, cx - 4, y - 24, 8, 4, '#F3C97B');
+
+      // かざりパーツ（ドット表現）
+      if (lib.accessoryId === 'ribbon') {
+        drawPx(ctx, cx - 8, y - 58, 6, 4, '#E86A8A');
+        drawPx(ctx, cx + 2, y - 58, 6, 4, '#E86A8A');
+        drawPx(ctx, cx - 2, y - 57, 4, 3, '#FFA3BA');
+      } else if (lib.accessoryId === 'glasses') {
+        drawPx(ctx, cx - 9, y - 49, 7, 5, '#F3C97B');
+        drawPx(ctx, cx + 2, y - 49, 7, 5, '#F3C97B');
+      } else if (lib.accessoryId === 'goggles') {
+        drawPx(ctx, cx - 11, y - 50, 22, 7, '#C97A2B');
+        drawPx(ctx, cx - 8, y - 48, 6, 3, '#98F5FF');
+        drawPx(ctx, cx + 2, y - 48, 6, 3, '#98F5FF');
+      } else if (lib.accessoryId === 'crown') {
+        drawPx(ctx, cx - 10, y - 62, 20, 6, '#FFD25A');
+        drawPx(ctx, cx - 10, y - 65, 3, 3, '#FFD25A');
+        drawPx(ctx, cx - 1, y - 66, 3, 4, '#FFD25A');
+        drawPx(ctx, cx + 7, y - 65, 3, 3, '#FFD25A');
+      } else if (lib.accessoryId === 'wizard') {
+        drawPx(ctx, cx - 18, y - 57, 36, 3, '#4A3878');
+        drawPx(ctx, cx - 11, y - 66, 22, 9, '#4A3878');
+        drawPx(ctx, cx - 6, y - 74, 12, 8, '#3B2C63');
+        drawPx(ctx, cx - 2, y - 80, 4, 6, '#FFD25A');
+      }
+    }
+
+    function startSceneAnimation() {
+      cancelAnimationFrame(animFrameId);
+      const ctx = el.sceneCanvas.getContext('2d');
+      const startTime = performance.now();
+
+      const renderFrame = (now) => {
+        const timeSec = (now - startTime) / 1000;
+        const bob = Math.round(Math.sin(timeSec * 2.4) * 2);
+        const lib = getActiveLibrarian();
+
+        drawLibraryBackground(ctx, timeSec);
+
+        if (lib.id === 'custom' && lib.imageDataUrl) {
+          el.customUserImageOverlay.classList.remove('hidden');
+          el.customUserImageOverlay.innerHTML = `<img src="${lib.imageDataUrl}" alt="${escapeHTML(lib.name)}" class="w-full h-full object-cover" />`;
+        } else {
+          el.customUserImageOverlay.classList.add('hidden');
+          if (lib.id === 'osumi') drawOsumiSprite(ctx, 135, 168, bob);
+          else if (lib.id === 'minerva') drawMinervaSprite(ctx, 135, 168, bob);
+          else if (lib.id === 'mashiro') drawMashiroSprite(ctx, 135, 168, bob);
+          else drawCustomRobotSprite(ctx, 135, 168, bob, lib);
+        }
+
+        animFrameId = requestAnimationFrame(renderFrame);
+      };
+
+      animFrameId = requestAnimationFrame(renderFrame);
+    }
+
+    function typeDialogue(text) {
+      clearInterval(typewriterTimer);
+      fullDialogueText = text;
+      el.librarianDialogueText.textContent = '';
+      let idx = 0;
+
+      typewriterTimer = setInterval(() => {
+        idx += 1;
+        el.librarianDialogueText.textContent = fullDialogueText.slice(0, idx);
+        if (idx >= fullDialogueText.length) {
+          clearInterval(typewriterTimer);
+        }
+      }, 22);
+    }
+
+    el.librarianDialogueText.addEventListener('click', () => {
+      clearInterval(typewriterTimer);
+      el.librarianDialogueText.textContent = fullDialogueText;
+    });
+
+    // ==================== 動的会話生成（定型感を減らす工夫） ====================
+    function buildDynamicGenreQuestion(lib, title) {
+      if (lib.id === 'osumi') {
+        return `『${title}』でございますね。素敵な響きでございます。\nこのご本は、どの「ジャンル」に近いでしょうか？`;
+      }
+      if (lib.id === 'minerva') {
+        return `『${title}』じゃな。ふむふむ、良い本と向き合ったようじゃ。\nこの本は、どの「ジャンル」の本じゃったかのう？`;
+      }
+      if (lib.id === 'mashiro') {
+        return `『${title}』だね！なんだかワクワクするな〜！\nその本は、どの「ジャンル」かな？`;
+      }
+      return `『${title}』を読んだんだね${lib.endingSuffix}\nどの「ジャンル」の本か教えて${lib.endingSuffix}`;
+    }
+
+    function buildDynamicEmotionQuestion(lib, genreLabel) {
+      if (lib.id === 'osumi') {
+        return `${genreLabel}の本でございましたか。お見事でございます。\n読み終えられたとき、お心はどのように動きましたか？`;
+      }
+      if (lib.id === 'minerva') {
+        return `${genreLabel}か。なるほど、興味深いのう。\n読み終わったあと、どんな気持ちになったか教えておくれ。`;
+      }
+      if (lib.id === 'mashiro') {
+        return `${genreLabel}か〜！いいよね！\n読み終わったとき、どんな気持ちになった？いちばん近いものをえらんでね！`;
+      }
+      return `${genreLabel}の本なんだね${lib.endingSuffix} ${lib.praise}${lib.endingSuffix}\n読み終わったあとの気持ちスタンプをえらんで${lib.endingSuffix}`;
+    }
+
+    function buildDynamicQ1Question(lib, emotionLabel) {
+      if (lib.id === 'osumi') {
+        return `「${emotionLabel}」というお気持ちになられたのですね。\n【はじめの質問】そもそも、このご本を手に取られた「きっかけ」は何でございましたか？`;
+      }
+      if (lib.id === 'minerva') {
+        return `「${emotionLabel}」と感じたか。その気持ち、大切にしておきたいのう。\n【はじめの質問】どうしてこの本を読もうと思ったのじゃ？`;
+      }
+      if (lib.id === 'mashiro') {
+        return `「${emotionLabel}」ってなったんだね！\n【はじめの質問】そもそも、この本をえらんだきっかけは何だった？`;
+      }
+      return `「${emotionLabel}」になったんだね${lib.endingSuffix}\n【はじめの質問】この本をえらんだ「きっかけ」を教えて${lib.endingSuffix}`;
+    }
+
+    function buildDynamicQ2Question(lib, q1Text, genrePrompt) {
+      const shortQ1 = q1Text.length > 18 ? q1Text.slice(0, 18) + '…' : q1Text;
+      if (lib.id === 'osumi') {
+        return `「${shortQ1}」から始まった読書でございますね。\n【なかの質問】${genrePrompt}`;
+      }
+      if (lib.id === 'minerva') {
+        return `なるほど、「${shortQ1}」がきっかけじゃったか。\n【なかの質問】${genrePrompt}`;
+      }
+      if (lib.id === 'mashiro') {
+        return `「${shortQ1}」っていいきっかけだね！\n【なかの質問】${genrePrompt}`;
+      }
+      return `「${shortQ1}」がきっかけなんだね${lib.endingSuffix}\n【なかの質問】${genrePrompt}`;
+    }
+
+    function buildDynamicQ3Question(lib, q2Text) {
+      const shortQ2 = q2Text.length > 18 ? q2Text.slice(0, 18) + '…' : q2Text;
+      if (lib.id === 'osumi') {
+        return `「${shortQ2}」の場面が深く心に残られたのですね。\n【おわりの質問】読み終えた今、新しく気づいたことや「やってみたいこと」はございますか？`;
+      }
+      if (lib.id === 'minerva') {
+        return `ほう、「${shortQ2}」が特に印象に残ったのう。\n【おわりの質問】この本から得た発見や、これからの自分に活かしたいことはあるかのう？`;
+      }
+      if (lib.id === 'mashiro') {
+        return `「${shortQ2}」ってすごく心に残るね！\n【おわりの質問】読み終わって、新しく知ったことや「やってみたい！」と思ったことはある？`;
+      }
+      return `「${shortQ2}」が印象的だったんだね${lib.endingSuffix} ${lib.praise}${lib.endingSuffix}\n【おわりの質問】新しくわかったことや「やってみたいこと」を教えて${lib.endingSuffix}`;
+    }
+
+    function buildDynamicCompleteText(lib, title) {
+      if (lib.id === 'osumi') {
+        return `『${title}』の素敵なお話、ありがとうございました。\n感想文の下書きをお作りいたしました。マイ本棚へ大切に納めておきますね。`;
+      }
+      if (lib.id === 'minerva') {
+        return `『${title}』の記録、見事じゃったぞ！\n感想文のタネもまとめておいたから、いつでも見返すがよい。`;
+      }
+      if (lib.id === 'mashiro') {
+        return `『${title}』の記録、ばっちりできたね！\n感想文の下書きもまとめたから、マイ本棚からチェックしてみてね！`;
+      }
+      return `『${title}』の記録、大成功${lib.endingSuffix} ${lib.done}${lib.endingSuffix}`;
+    }
+
+    function generateEssayDraft(book) {
+      const genreObj = GENRES.find((g) => g.id === book.genre) || GENRES[0];
+      const emoObj = EMOTIONS.find((e) => e.id === book.emotion) || EMOTIONS[0];
+
+      const p1 = `【はじめ】\nわたしは『${book.bookTitle}』という本を読みました。この本を手に取ったきっかけは、${book.beginning}からです。`;
+      const p2 = `【なか】\nこの本の中でいちばん心に残ったのは、${book.middle}ところです。読んでいてとても「${emoObj.label}」という気持ちになり、${genreObj.label}ならではの魅力に引きこまれました。`;
+      const p3 = `【おわり】\nこの本を読んで、${book.ending}。これからもいろいろな本と出会って、新しい発見をしていきたいです。`;
+
+      return `${p1}\n\n${p2}\n\n${p3}`;
+    }
+
+    // ==================== 画面制御・ステップ進行 ====================
     function updateHeader() {
       el.headerRankBadge.textContent = getRankName(books.length);
       el.headerPoints.textContent = `${profile.points} pt`;
@@ -916,8 +1076,8 @@
       el.viewBookshelf.classList.toggle('hidden', viewName !== 'shelf');
       el.viewCustom.classList.toggle('hidden', viewName !== 'custom');
 
-      const activeBtn = 'flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#263F37] text-[#C8EFE3] border border-[#549C89] transition';
-      const inactiveBtn = 'flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#221810] text-[#CBB89D] border border-transparent transition';
+      const activeBtn = 'flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#223932] text-[#C8EFE3] border border-[#549C89] transition';
+      const inactiveBtn = 'flex flex-col items-center justify-center py-1.5 rounded-xl font-bold text-xs bg-[#1C140E] text-[#CBB89D] border border-transparent transition';
 
       el.navRecordBtn.className = viewName === 'record' ? activeBtn : inactiveBtn;
       el.navShelfBtn.className = viewName === 'shelf' ? activeBtn : inactiveBtn;
@@ -943,8 +1103,8 @@
         btn.type = 'button';
         btn.className = `py-2 px-1.5 rounded-xl border text-center transition truncate ${
           selected
-            ? 'bg-[#3A281A] border-[#F3C97B] text-[#FFE3A3] font-black shadow-sm'
-            : 'bg-[#1D140E] border-[#3A2A1D] text-[#B8A488] font-bold hover:border-[#6E5138]'
+            ? 'bg-[#2E1F13] border-[#F3C97B] text-[#FFE7AD] font-black shadow-sm'
+            : 'bg-[#17100B] border-white/10 text-[#B8A488] font-bold hover:border-[#F3C97B]/40'
         }`;
         btn.textContent = lib.name;
         btn.addEventListener('click', () => {
@@ -962,39 +1122,28 @@
       const lib = getActiveLibrarian();
       chatStep = 0;
       draftBook = { title: '', author: '', isbn: '', genre: 'story', emotion: 'dokidoki', q1: '', q2: '', q3: '' };
-      lastUserReply = '';
-      el.characterStageArea.innerHTML = renderCharacterIllustration(lib);
       el.speakerNamePlate.textContent = lib.name;
       el.stageMoodTag.textContent = `🕯️ ${lib.name}と ふたりきりの時間`;
-      el.librarianDialogueText.textContent = withGreeting ? `${lib.greet}\n\n${lib.askTitle}` : lib.askTitle;
       el.lastUserReplyBar.classList.add('hidden');
+      const promptText = withGreeting
+        ? `${pickRandom(lib.greets)}\n${pickRandom(lib.titlePrompts)}`
+        : pickRandom(lib.titlePrompts);
+      typeDialogue(promptText);
       renderStepInput();
     }
 
-    function setLibrarianSpeech(text, stepBadge, userReplyText = '') {
+    function advanceDialogue(nextText, stepBadge, userReplyText = '') {
       const lib = getActiveLibrarian();
       el.speakerNamePlate.textContent = lib.name;
       el.stepProgressBadge.textContent = stepBadge;
-      el.librarianDialogueText.textContent = text;
+      typeDialogue(nextText);
 
       if (userReplyText) {
-        lastUserReply = userReplyText;
         el.lastUserReplyBar.textContent = `あなたの返事：「${userReplyText}」`;
         el.lastUserReplyBar.classList.remove('hidden');
       } else {
         el.lastUserReplyBar.classList.add('hidden');
       }
-    }
-
-    function generateEssayDraft(book) {
-      const genreObj = GENRES.find((g) => g.id === book.genre) || GENRES[0];
-      const emoObj = EMOTIONS.find((e) => e.id === book.emotion) || EMOTIONS[0];
-
-      const p1 = `【はじめ】\nわたしは『${book.title}』という本を読みました。この本を手に取ったきっかけは、${book.q1}からです。`;
-      const p2 = `【なか】\nこの本の中でいちばん心に残ったのは、${book.q2}ところです。読んでいてとても「${emoObj.label}」という気持ちになり、${genreObj.label}ならではの魅力に引きこまれました。`;
-      const p3 = `【おわり】\nこの本を読んで、${book.q3}。これからもいろいろな本と出会って、新しい発見をしていきたいです。`;
-
-      return `${p1}\n\n${p2}\n\n${p3}`;
     }
 
     function renderStepInput() {
@@ -1005,11 +1154,11 @@
         el.stepProgressBadge.textContent = '1 / 5 本のタイトル';
         el.stepInputArea.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[#F3C97B]">本のなまえを 教えてね</span>
+            <span class="text-xs font-bold text-[#F3C97B]">本のタイトルを 教えてね</span>
             <button
               type="button"
               id="startBarcodeBtn"
-              class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#3A281A] text-[#FFE3A3] border border-[#8C6A43]"
+              class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-[#FFE7AD] border border-[#F3C97B]/40"
             >
               📷 バーコード読取
             </button>
@@ -1018,18 +1167,18 @@
             type="text"
             id="bookTitleInput"
             placeholder="例：星の王子さま、ざんねんないきもの事典"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-[#8C6A43] bg-[#140E0A] text-sm font-bold text-[#FBF6EC] placeholder-[#8A7862] focus:outline-none focus:border-[#FFE3A3]"
+            class="w-full px-3 py-2 rounded-xl border border-[#F3C97B]/40 bg-black/50 text-sm font-bold text-[#FBF6EC] placeholder-[#8A7862] focus:outline-none focus:border-[#FFE7AD]"
           />
           <input
             type="text"
             id="bookAuthorInput"
             placeholder="作者名（わからなければ 空欄でもOK）"
-            class="w-full px-3.5 py-2 rounded-xl border border-[#5A432C] bg-[#140E0A] text-xs font-bold text-[#FBF6EC] placeholder-[#786754] focus:outline-none focus:border-[#F3C97B]"
+            class="w-full px-3 py-1.5 rounded-xl border border-white/15 bg-black/40 text-xs font-bold text-[#FBF6EC] placeholder-[#786754] focus:outline-none focus:border-[#F3C97B]"
           />
           <button
             type="button"
             id="submitTitleBtn"
-            class="w-full py-2.5 rounded-xl bg-[#3B826E] hover:bg-[#469680] text-white font-black text-sm shadow-[0_3px_0_#204D41] transition"
+            class="w-full py-2.5 rounded-xl bg-[#3B826E] hover:bg-[#469680] text-white font-black text-xs shadow-[0_3px_0_#1E493D] transition"
           >
             この本について話す ▶
           </button>
@@ -1046,7 +1195,7 @@
           draftBook.title = titleVal;
           draftBook.author = authorVal;
           chatStep = 1;
-          setLibrarianSpeech(lib.askGenre, '2 / 5 ジャンル', `『${titleVal}』を読んだよ`);
+          advanceDialogue(buildDynamicGenreQuestion(lib, titleVal), '2 / 5 ジャンル', `『${titleVal}』を読んだよ`);
           renderStepInput();
         });
         return;
@@ -1058,12 +1207,12 @@
         GENRES.forEach((g) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'choice-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left font-bold text-xs';
-          btn.innerHTML = `<span class="text-lg">${g.emoji}</span><span>${g.label}</span>`;
+          btn.className = 'vn-choice flex items-center gap-2.5 px-3 py-2 rounded-xl text-left font-bold text-xs';
+          btn.innerHTML = `<span class="text-base">${g.emoji}</span><span>${g.label}</span>`;
           btn.addEventListener('click', () => {
             draftBook.genre = g.id;
             chatStep = 2;
-            setLibrarianSpeech(lib.askEmotion, '3 / 5 読後の気持ち', `${g.emoji} ${g.label}`);
+            advanceDialogue(buildDynamicEmotionQuestion(lib, g.label), '3 / 5 読後の気持ち', `${g.emoji} ${g.label}`);
             renderStepInput();
           });
           grid.appendChild(btn);
@@ -1078,12 +1227,12 @@
         EMOTIONS.forEach((emo) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'choice-btn flex items-center gap-2 px-3 py-2.5 rounded-xl text-left font-bold text-xs';
-          btn.innerHTML = `<span class="text-xl">${emo.emoji}</span><span>${emo.label}</span>`;
+          btn.className = 'vn-choice flex items-center gap-2 px-3 py-2 rounded-xl text-left font-bold text-xs';
+          btn.innerHTML = `<span class="text-lg">${emo.emoji}</span><span>${emo.label}</span>`;
           btn.addEventListener('click', () => {
             draftBook.emotion = emo.id;
             chatStep = 3;
-            setLibrarianSpeech(lib.askQ1, '4 / 5 はじめの質問', `${emo.emoji} ${emo.label}`);
+            advanceDialogue(buildDynamicQ1Question(lib, emo.label), '4 / 5 はじめの質問', `${emo.emoji} ${emo.label}`);
             renderStepInput();
           });
           grid.appendChild(btn);
@@ -1113,12 +1262,12 @@
             id="stepAnswerInput"
             rows="2"
             placeholder="${placeholder}"
-            class="w-full px-3 py-2 rounded-xl border border-[#8C6A43] bg-[#140E0A] text-xs font-bold text-[#FBF6EC] placeholder-[#786754] focus:outline-none focus:border-[#FFE3A3]"
+            class="w-full px-3 py-2 rounded-xl border border-[#F3C97B]/40 bg-black/50 text-xs font-bold text-[#FBF6EC] placeholder-[#786754] focus:outline-none focus:border-[#FFE7AD]"
           ></textarea>
           <button
             type="button"
             id="submitStepAnswerBtn"
-            class="w-full py-2.5 rounded-xl bg-[#D98A2B] hover:bg-[#E59738] text-white font-black text-sm shadow-[0_3px_0_#995B12] transition"
+            class="w-full py-2.5 rounded-xl bg-[#D98A2B] hover:bg-[#E59738] text-white font-black text-xs shadow-[0_3px_0_#995B12] transition"
           >
             ${chatStep === 5 ? '✨ 感想文の下書きをつくる' : '司書にこたえる ▶'}
           </button>
@@ -1130,7 +1279,7 @@
         chips.forEach((chipText) => {
           const cBtn = document.createElement('button');
           cBtn.type = 'button';
-          cBtn.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#2E2015] text-[#FFE3A3] border border-[#8C6A43]/70 hover:bg-[#3F2D1E] text-left';
+          cBtn.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-[#FFE7AD] border border-[#F3C97B]/30 hover:bg-white/20 text-left';
           cBtn.textContent = `＋ ${chipText}`;
           cBtn.addEventListener('click', () => {
             answerInput.value = chipText;
@@ -1149,16 +1298,23 @@
           if (chatStep === 3) {
             draftBook.q1 = ans;
             chatStep = 4;
-            setLibrarianSpeech(`【なかの質問】${genreObj.q2Prompt}`, '5 / 5 なかの質問', ans);
+            advanceDialogue(buildDynamicQ2Question(lib, ans, genreObj.q2Prompt), '5 / 5 なかの質問', ans);
             renderStepInput();
           } else if (chatStep === 4) {
             draftBook.q2 = ans;
             chatStep = 5;
-            setLibrarianSpeech(lib.askQ3, 'さいご おわりの質問', ans);
+            advanceDialogue(buildDynamicQ3Question(lib, ans), 'さいご おわりの質問', ans);
             renderStepInput();
           } else if (chatStep === 5) {
             draftBook.q3 = ans;
-            const essay = generateEssayDraft(draftBook);
+            const essay = generateEssayDraft({
+              bookTitle: draftBook.title,
+              genre: draftBook.genre,
+              emotion: draftBook.emotion,
+              beginning: draftBook.q1,
+              middle: draftBook.q2,
+              ending: draftBook.q3
+            });
             const newRecord = {
               id: 'book_' + Date.now(),
               bookTitle: draftBook.title,
@@ -1182,7 +1338,7 @@
 
             chatStep = 6;
             el.stageMoodTag.textContent = '✨ 記録完了（＋10 しおりpt）';
-            setLibrarianSpeech(`${lib.complete}\n（＋10 しおりポイント ゲット！）`, '完了', ans);
+            advanceDialogue(`${buildDynamicCompleteText(lib, draftBook.title)}\n（＋10 しおりポイント ゲット！）`, '完了', ans);
             renderStepInput();
             showToast('✨ 本棚に記録＆10ptゲット！');
           }
@@ -1193,19 +1349,19 @@
       if (chatStep === 6) {
         const latestBook = books[0];
         el.stepInputArea.innerHTML = `
-          <div class="p-3 rounded-xl bg-[#140E0A]/90 border border-[#8C6A43]/60 text-xs leading-relaxed whitespace-pre-wrap text-[#FBF6EC] max-h-44 overflow-y-auto">${escapeHTML(latestBook ? latestBook.essayDraft : '')}</div>
+          <div class="p-3 rounded-xl bg-black/50 border border-[#F3C97B]/35 text-xs leading-relaxed whitespace-pre-wrap text-[#FBF6EC] max-h-40 overflow-y-auto">${escapeHTML(latestBook ? latestBook.essayDraft : '')}</div>
           <div class="grid grid-cols-2 gap-2">
             <button
               type="button"
               id="copyCompletedEssayBtn"
-              class="py-2.5 rounded-xl bg-[#3B826E] text-white font-bold text-xs shadow-[0_3px_0_#204D41]"
+              class="py-2.5 rounded-xl bg-[#3B826E] text-white font-bold text-xs shadow-[0_3px_0_#1E493D]"
             >
               📋 下書きをコピー
             </button>
             <button
               type="button"
               id="goShelfAfterSaveBtn"
-              class="py-2.5 rounded-xl bg-[#3A281A] text-[#FFE3A3] border border-[#8C6A43] font-bold text-xs"
+              class="py-2.5 rounded-xl bg-white/10 text-[#FFE7AD] border border-[#F3C97B]/40 font-bold text-xs"
             >
               📚 マイ本棚を見る
             </button>
@@ -1213,7 +1369,7 @@
           <button
             type="button"
             id="recordAnotherBookBtn"
-            class="w-full py-2 rounded-xl bg-white/10 text-[#E5D5BE] font-bold text-xs"
+            class="w-full py-2 rounded-xl bg-white/5 text-[#E5D5BE] font-bold text-xs"
           >
             ＋ もう1さつ 司書と話す
           </button>
@@ -1417,7 +1573,7 @@
       const pObj = PERSONALITIES.find((p) => p.id === profile.custom.personality) || PERSONALITIES[0];
       const eObj = ENDINGS.find((e) => e.id === profile.custom.ending) || ENDINGS[0];
       el.customSummaryTags.textContent = `性格：${pObj.label} ／ 語尾：${eObj.label}`;
-      el.customSampleSpeech.textContent = `「${customLib.greet.replace(/\n/g, '')}」`;
+      el.customSampleSpeech.textContent = `「${customLib.greets[0].replace(/\n/g, '')}」`;
 
       el.customAccessoryGrid.innerHTML = '';
       ACCESSORIES.forEach((acc) => {
@@ -1625,7 +1781,7 @@
       renderCustomRoom();
       updateHeader();
       renderLibrarianSelector();
-      showToast('立ち絵に戻したよ');
+      showToast('ドット絵に戻したよ');
     });
 
     el.openExportModalBtn.addEventListener('click', () => {
@@ -1675,6 +1831,7 @@
     loadState();
     updateHeader();
     renderLibrarianSelector();
+    startSceneAnimation();
     startConversation(true);
   </script>
 </body>
