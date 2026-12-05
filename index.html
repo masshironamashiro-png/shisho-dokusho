@@ -213,7 +213,7 @@
             type="button"
             id="toggleRubyBtn"
             class="px-2 py-1 rounded-xl border border-[#F3C97B]/35 bg-white/5 text-[10px] font-bold text-[#FFE7AD] hover:bg-white/10 transition"
-            title="ふりがなの 表示・非表示を 切り替えます"
+            title="ふりがなの表示・非表示を切り替えます"
           >
             ルビ：ON
           </button>
@@ -238,7 +238,7 @@
         <div class="novel-scene">
           <div class="relative z-10 flex items-center justify-between px-3.5 pt-3">
             <span id="stageMoodTag" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#FFE7AD] border border-[#F3C97B]/35 backdrop-blur-sm">
-              🕯️ <ruby>司書<rt>ししょ</rt></ruby>が あなたを <ruby>待<rt>ま</rt></ruby>っています
+              🕯️ <ruby>司書<rt>ししょ</rt></ruby>があなたを<ruby>待<rt>ま</rt></ruby>っています
             </span>
             <button
               type="button"
@@ -268,14 +268,14 @@
                 おすみ
               </span>
               <span id="stepProgressBadge" class="text-[11px] font-bold text-[#D9C3A3]">
-                1 / 5 <ruby>本<rt>ほん</rt></ruby>のタイトル
+                1 / 6 <ruby>本<rt>ほん</rt></ruby>のタイトル
               </span>
             </div>
 
             <div
               id="librarianDialogueText"
               title="タップで全文を表示"
-              class="text-sm leading-relaxed text-[#FBF6EC] min-h-[68px] whitespace-pre-wrap cursor-pointer"
+              class="text-sm leading-relaxed text-[#FBF6EC] min-h-[68px] whitespace-pre-line cursor-pointer"
             ></div>
 
             <div id="lastUserReplyBar" class="hidden text-[11px] text-[#A8DEC9] bg-black/35 border border-[#3B826E]/40 rounded-lg px-2.5 py-1"></div>
@@ -318,12 +318,12 @@
           </div>
 
           <div>
-            <div class="text-[10px] font-bold text-[#CBB89D] mb-1">ジャンルで しぼる</div>
+            <div class="text-[10px] font-bold text-[#CBB89D] mb-1">ジャンルでしぼる</div>
             <div id="shelfGenreFilter" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
 
           <div class="pt-1.5 border-t border-white/10">
-            <div class="text-[10px] font-bold text-[#CBB89D] mb-1"><ruby>気持<rt>きも</rt></ruby>ちで しぼる</div>
+            <div class="text-[10px] font-bold text-[#CBB89D] mb-1"><ruby>気持<rt>きも</rt></ruby>ちでしぼる</div>
             <div id="shelfEmotionFilter" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
         </div>
@@ -334,10 +334,10 @@
 
         <div id="shelfEmptyState" class="hidden wooden-cabinet p-8 text-center space-y-3">
           <div class="text-4xl">🕯️</div>
-          <div class="font-bold text-sm text-[#FFE7AD]">まだ <ruby>本棚<rt>ほんだな</rt></ruby>に <ruby>本<rt>ほん</rt></ruby>が ならんでいません</div>
+          <div class="font-bold text-sm text-[#FFE7AD]">まだ<ruby>本棚<rt>ほんだな</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>がならんでいません</div>
           <p class="text-xs text-[#CBB89D] leading-relaxed">
-            「<ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す」から よんだ<ruby>本<rt>ほん</rt></ruby>をお<ruby>話<rt>はな</rt></ruby>しすると、<br />
-            この<ruby>棚<rt>たな</rt></ruby>に あなたの<ruby>本<rt>ほん</rt></ruby>が <ruby>飾<rt>かざ</rt></ruby>られていきます！
+            「<ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す」からよんだ<ruby>本<rt>ほん</rt></ruby>をお<ruby>話<rt>はな</rt></ruby>しすると、<br />
+            この<ruby>棚<rt>たな</rt></ruby>にあなたの<ruby>本<rt>ほん</rt></ruby>が<ruby>飾<rt>かざ</rt></ruby>られていきます！
           </p>
           <button
             type="button"
@@ -395,7 +395,7 @@
                 id="useCustomLibrarianBtn"
                 class="w-full py-2.5 rounded-xl bg-[#2F6F5E] text-white font-bold text-xs shadow-[0_3px_0_#1D4A3E] active:translate-y-0.5 transition"
               >
-                ✨ この<ruby>司書<rt>ししょ</rt></ruby>と <ruby>図書室<rt>としょしつ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>す
+                ✨ この<ruby>司書<rt>ししょ</rt></ruby>と<ruby>図書室<rt>としょしつ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>す
               </button>
             </div>
 
@@ -566,7 +566,7 @@
         emoji: '🔬',
         spineColor: 'linear-gradient(180deg, #2B6958 0%, #194237 100%)',
         nextHint: '外に出て本物の生き物や空を観察すると、さらに面白さが広がるよ！',
-        q2Prompt: '「へぇ〜！すごい！」と いちばんおどろいた ひみつや 発見は何だった？',
+        q2Prompt: '「へぇ〜！すごい！」といちばんおどろいたひみつや発見は何だった？',
         q2Chips: ['生き物のふしぎな体や暮らし', '自然や宇宙のしくみ', '実験やクイズの答え', '写真やイラストがわかりやすかった']
       },
       {
@@ -576,7 +576,7 @@
         emoji: '📜',
         spineColor: 'linear-gradient(180deg, #8F5B24 0%, #5C3812 100%)',
         nextHint: 'その時代の年表や別の人物の物語とつなげてみると、新しい気づきがあるよ！',
-        q2Prompt: '昔の人の生き方や 出来事の中で、いちばん「すごいな・心に残ったな」と思ったところは？',
+        q2Prompt: '昔の人の生き方や出来事の中で、いちばん「すごいな・心に残ったな」と思ったところは？',
         q2Chips: ['あきらめずに努力したところ', 'みんなのやくに立つ発明や工夫', 'いまの時代とのちがい', 'もし自分がその時代にいたらと考えた']
       },
       {
@@ -613,7 +613,6 @@
       '毎日の生活の中で学んだことを活かしてみたい'
     ];
 
-    // 司書ごとの着せ替え・小物カタログ
     const LIBRARIAN_WARDROBE = {
       osumi: [
         { id: 'osumi_default', label: 'いつもの執事姿', icon: '🎩', cost: 0 },
@@ -752,7 +751,8 @@
         accessory: 'robo_default',
         decor: 'fern',
         imageDataUrl: null
-      }
+      },
+      recordDraft: null
     };
 
     let wardrobeTargetId = 'osumi';
@@ -765,6 +765,7 @@
     let shelfEmotion = 'ALL';
     let shelfSort = 'newest';
     let selectedShelfBookId = null;
+    let lastSavedBookId = null;
     let scannerStream = null;
     let scannerTimer = null;
 
@@ -847,7 +848,8 @@
               ...profile.equippedByLibrarian,
               ...(parsed.equippedByLibrarian || {})
             },
-            custom: { ...profile.custom, ...(parsed.custom || {}) }
+            custom: { ...profile.custom, ...(parsed.custom || {}) },
+            recordDraft: parsed.recordDraft || null
           };
           if (parsed.custom && parsed.custom.accessory && !parsed.equippedByLibrarian) {
             profile.equippedByLibrarian.custom = parsed.custom.accessory;
@@ -865,6 +867,25 @@
       } catch (e) {
         showToast('ほぞんようりょうが いっぱいかも…');
       }
+    }
+
+    function persistRecordDraft(lastReplyText = '') {
+      if (chatStep > 0 && chatStep < 6) {
+        profile.recordDraft = {
+          step: chatStep,
+          draft: { ...draftBook },
+          lastReply: lastReplyText || (profile.recordDraft ? profile.recordDraft.lastReply : ''),
+          updatedAt: new Date().toISOString()
+        };
+      } else {
+        profile.recordDraft = null;
+      }
+      saveState();
+    }
+
+    function clearRecordDraft() {
+      profile.recordDraft = null;
+      saveState();
     }
 
     function applyRubyMode() {
@@ -885,6 +906,10 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function stripRuby(htmlOrText) {
+      return String(htmlOrText || '').replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '');
     }
 
     // 読んだ冊数による図書室の変化ステージ
@@ -922,7 +947,7 @@
       const p = PERSONALITIES.find((x) => x.id === profile.custom.personality) || PERSONALITIES[0];
       const e = ENDINGS.find((x) => x.id === profile.custom.ending) || ENDINGS[0];
       const eq = getEquippedItem('custom');
-      const name = (profile.custom.name || 'ロボ司書').trim();
+      const name = (profile.custom.name || 'ロボ司書').trim() || 'ロボ司書';
 
       return {
         id: 'custom',
@@ -933,11 +958,11 @@
         equippedId: eq.id,
         imageDataUrl: profile.custom.imageDataUrl,
         greets: [
-          `${p.greet}${e.suffix}\nぼく「${name}」が きみの読書をしっかりサポートする${e.suffix}`,
-          `やあ、待ってた${e.suffix} 「${name}」と 今日の本のお話をしよう${e.suffix}`
+          `${p.greet}${e.suffix}\nぼく「${name}」がきみの読書をしっかりサポートする${e.suffix}`,
+          `やあ、待ってた${e.suffix}「${name}」と今日の本のお話をしよう${e.suffix}`
         ],
         regularGreets: [
-          `${p.greet}${e.suffix} 今日もたくさん読んでいてすごい${e.suffix}\nぼく「${name}」と 今日の本のお話をしよう${e.suffix}`
+          `${p.greet}${e.suffix}今日もたくさん読んでいてすごい${e.suffix}\nぼく「${name}」と今日の本のお話をしよう${e.suffix}`
         ],
         titlePrompts: [
           `まずは、読んだ本の「タイトル」を教えてほしい${e.suffix}`,
@@ -1025,7 +1050,6 @@
         }
       });
 
-      // 読んだ冊数が増えると中央の灯りが広がり、上の飾り棚に黄金の本が増える
       const glowBoost = 0.14 + stage.level * 0.04;
       for (let ly = 10; ly < 145; ly += 2) {
         const spread = Math.max(10, 38 + stage.level * 4 - Math.abs(ly - 65) * 0.28);
@@ -1260,7 +1284,7 @@
 
     function typeDialogue(text) {
       clearTimeout(typewriterTimer);
-      fullDialogueText = text;
+      fullDialogueText = String(text || '').replace(/\r\n/g, '\n');
       el.librarianDialogueText.textContent = '';
       let idx = 0;
 
@@ -1270,16 +1294,16 @@
         el.librarianDialogueText.textContent = fullDialogueText.slice(0, idx);
 
         const prevChar = fullDialogueText[idx - 1];
-        let delay = 28;
+        let delay = 26;
         if (prevChar === '。' || prevChar === '！' || prevChar === '？' || prevChar === '\n') {
-          delay = 140;
+          delay = 130;
         } else if (prevChar === '、' || prevChar === '…') {
-          delay = 75;
+          delay = 70;
         }
         typewriterTimer = setTimeout(stepChar, delay);
       };
 
-      typewriterTimer = setTimeout(stepChar, 30);
+      typewriterTimer = setTimeout(stepChar, 24);
     }
 
     el.librarianDialogueText.addEventListener('click', () => {
@@ -1287,7 +1311,7 @@
       el.librarianDialogueText.textContent = fullDialogueText;
     });
 
-    // ==================== 動的会話生成 ====================
+    // ==================== 動的会話生成（レコード機能） ====================
     function buildDynamicGenreQuestion(lib, title) {
       if (lib.id === 'osumi') return `『${title}』でございますね。素敵な響きでございます。\nこのご本は、どの「ジャンル」に近いでしょうか？`;
       if (lib.id === 'minerva') return `『${title}』じゃな。ふむふむ、良い本と向き合ったようじゃ。\nこの本は、どの「ジャンル」の本じゃったかのう？`;
@@ -1296,21 +1320,23 @@
     }
 
     function buildDynamicEmotionQuestion(lib, genreLabel) {
-      if (lib.id === 'osumi') return `${genreLabel}の本でございましたか。お見事でございます。\n読み終えられたとき、お心はどのように動きましたか？`;
-      if (lib.id === 'minerva') return `${genreLabel}か。なるほど、興味深いのう。\n読み終わったあと、どんな気持ちになったか教えておくれ。`;
-      if (lib.id === 'mashiro') return `${genreLabel}か〜！いいよね！\n読み終わったとき、どんな気持ちになった？いちばん近いものをえらんでね！`;
-      return `${genreLabel}の本なんだね${lib.endingSuffix} ${lib.praise}${lib.endingSuffix}\n読み終わったあとの気持ちスタンプをえらんで${lib.endingSuffix}`;
+      const gPlain = stripRuby(genreLabel);
+      if (lib.id === 'osumi') return `${gPlain}の本でございましたか。お見事でございます。\n読み終えられたとき、お心はどのように動きましたか？`;
+      if (lib.id === 'minerva') return `${gPlain}か。なるほど、興味深いのう。\n読み終わったあと、どんな気持ちになったか教えておくれ。`;
+      if (lib.id === 'mashiro') return `${gPlain}か〜！いいよね！\n読み終わったとき、どんな気持ちになった？いちばん近いものをえらんでね！`;
+      return `${gPlain}の本なんだね${lib.endingSuffix} ${lib.praise}${lib.endingSuffix}\n読み終わったあとの気持ちスタンプをえらんで${lib.endingSuffix}`;
     }
 
     function buildDynamicQ1Question(lib, emotionLabel) {
-      if (lib.id === 'osumi') return `「${emotionLabel}」というお気持ちになられたのですね。\n【はじめの質問】そもそも、このご本を手に取られた「きっかけ」は何でございましたか？`;
-      if (lib.id === 'minerva') return `「${emotionLabel}」と感じたか。その気持ち、大切にしておきたいのう。\n【はじめの質問】どうしてこの本を読もうと思ったのじゃ？`;
-      if (lib.id === 'mashiro') return `「${emotionLabel}」ってなったんだね！\n【はじめの質問】そもそも、この本をえらんだきっかけは何だった？`;
-      return `「${emotionLabel}」になったんだね${lib.endingSuffix}\n【はじめの質問】この本をえらんだ「きっかけ」を教えて${lib.endingSuffix}`;
+      const ePlain = stripRuby(emotionLabel);
+      if (lib.id === 'osumi') return `「${ePlain}」というお気持ちになられたのですね。\n【はじめの質問】そもそも、このご本を手に取られた「きっかけ」は何でございましたか？`;
+      if (lib.id === 'minerva') return `「${ePlain}」と感じたか。その気持ち、大切にしておきたいのう。\n【はじめの質問】どうしてこの本を読もうと思ったのじゃ？`;
+      if (lib.id === 'mashiro') return `「${ePlain}」ってなったんだね！\n【はじめの質問】そもそも、この本をえらんだきっかけは何だった？`;
+      return `「${ePlain}」になったんだね${lib.endingSuffix}\n【はじめの質問】この本をえらんだ「きっかけ」を教えて${lib.endingSuffix}`;
     }
 
     function buildDynamicQ2Question(lib, q1Text, genrePrompt) {
-      const shortQ1 = q1Text.length > 18 ? q1Text.slice(0, 18) + '…' : q1Text;
+      const shortQ1 = q1Text.length > 20 ? q1Text.slice(0, 20) + '…' : q1Text;
       if (lib.id === 'osumi') return `「${shortQ1}」から始まった読書でございますね。\n【なかの質問】${genrePrompt}`;
       if (lib.id === 'minerva') return `なるほど、「${shortQ1}」がきっかけじゃったか。\n【なかの質問】${genrePrompt}`;
       if (lib.id === 'mashiro') return `「${shortQ1}」っていいきっかけだね！\n【なかの質問】${genrePrompt}`;
@@ -1318,7 +1344,7 @@
     }
 
     function buildDynamicQ3Question(lib, q2Text) {
-      const shortQ2 = q2Text.length > 18 ? q2Text.slice(0, 18) + '…' : q2Text;
+      const shortQ2 = q2Text.length > 20 ? q2Text.slice(0, 20) + '…' : q2Text;
       if (lib.id === 'osumi') return `「${shortQ2}」の場面が深く心に残られたのですね。\n【おわりの質問】読み終えた今、新しく気づいたことや「やってみたいこと」はございますか？`;
       if (lib.id === 'minerva') return `ほう、「${shortQ2}」が特に印象に残ったのう。\n【おわりの質問】この本から得た発見や、これからの自分に活かしたいことはあるかのう？`;
       if (lib.id === 'mashiro') return `「${shortQ2}」ってすごく心に残るね！\n【おわりの質問】読み終わって、新しく知ったことや「やってみたい！」と思ったことはある？`;
@@ -1335,8 +1361,8 @@
     function generateEssayDraft(book) {
       const genreObj = GENRES.find((g) => g.id === book.genre) || GENRES[0];
       const emoObj = EMOTIONS.find((e) => e.id === book.emotion) || EMOTIONS[0];
-      const gName = genreObj.plainLabel || genreObj.label;
-      const eName = emoObj.plainLabel || emoObj.label;
+      const gName = genreObj.plainLabel || stripRuby(genreObj.label);
+      const eName = emoObj.plainLabel || stripRuby(emoObj.label);
 
       const p1 = `【はじめ】\nわたしは『${book.bookTitle}』という本を読みました。この本を手に取ったきっかけは、${book.beginning}からです。`;
       const p2 = `【なか】\nこの本の中でいちばん心に残ったのは、${book.middle}ところです。読んでいてとても「${eName}」という気持ちになり、${gName}ならではの魅力に引きこまれました。`;
@@ -1345,11 +1371,11 @@
       return `${p1}\n\n${p2}\n\n${p3}`;
     }
 
-    // ==================== 画面制御・ステップ進行 ====================
+    // ==================== 画面制御・ステップ進行（レコード機能） ====================
     function updateHeader() {
       const stage = getLibraryStage(books.length);
-      el.headerRankBadge.innerHTML = `${getRankName(books.length)}`;
-      el.locationSubLabel.innerHTML = `${stage.place}`;
+      el.headerRankBadge.textContent = getRankName(books.length);
+      el.locationSubLabel.textContent = stage.place;
       el.headerPoints.textContent = `${profile.points} pt`;
       el.headerBookCount.textContent = `${books.length} さつ`;
     }
@@ -1366,7 +1392,9 @@
       el.navShelfBtn.className = viewName === 'shelf' ? activeBtn : inactiveBtn;
       el.navCustomBtn.className = viewName === 'custom' ? activeBtn : inactiveBtn;
 
-      if (viewName === 'shelf') {
+      if (viewName === 'record') {
+        renderStepInput();
+      } else if (viewName === 'shelf') {
         renderShelfFilters();
         renderBookshelf();
       } else if (viewName === 'custom') {
@@ -1395,20 +1423,23 @@
           saveState();
           updateHeader();
           renderLibrarianSelector();
-          startConversation(true);
+          startConversation(true, false);
         });
         el.librarianSelectorBar.appendChild(btn);
       });
     }
 
-    function startConversation(withGreeting = true) {
+    function startConversation(withGreeting = true, clearDraft = true) {
+      if (clearDraft) clearRecordDraft();
       const lib = getActiveLibrarian();
       const stage = getLibraryStage(books.length);
       chatStep = 0;
+      lastSavedBookId = null;
       draftBook = { title: '', author: '', isbn: '', genre: 'story', emotion: 'dokidoki', q1: '', q2: '', q3: '' };
       el.speakerNamePlate.textContent = lib.name;
-      el.stageMoodTag.textContent = `🕯️ ${lib.name}と ふたりきりの時間`;
+      el.stageMoodTag.innerHTML = `🕯️ ${escapeHTML(lib.name)}とふたりきりの<ruby>時間<rt>じかん</rt></ruby>`;
       el.lastUserReplyBar.classList.add('hidden');
+      el.lastUserReplyBar.textContent = '';
 
       let greetLine = pickRandom(lib.greets);
       if (stage.level >= 2 && lib.regularGreets && Math.random() < 0.5) {
@@ -1420,6 +1451,59 @@
         : pickRandom(lib.titlePrompts);
       typeDialogue(promptText);
       renderStepInput();
+    }
+
+    function resumeSavedDraft() {
+      const saved = profile.recordDraft;
+      if (!saved || !saved.draft || !saved.draft.title) return false;
+      const lib = getActiveLibrarian();
+      const genreObj = GENRES.find((g) => g.id === saved.draft.genre) || GENRES[0];
+      const emoObj = EMOTIONS.find((e) => e.id === saved.draft.emotion) || EMOTIONS[0];
+
+      draftBook = {
+        title: saved.draft.title || '',
+        author: saved.draft.author || '',
+        isbn: saved.draft.isbn || '',
+        genre: saved.draft.genre || 'story',
+        emotion: saved.draft.emotion || 'dokidoki',
+        q1: saved.draft.q1 || '',
+        q2: saved.draft.q2 || '',
+        q3: saved.draft.q3 || ''
+      };
+      chatStep = Number(saved.step) || 1;
+      el.speakerNamePlate.textContent = lib.name;
+      el.stageMoodTag.innerHTML = `🔖 <ruby>途中<rt>とちゅう</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>け<ruby>中<rt>ちゅう</rt></ruby>`;
+
+      if (saved.lastReply) {
+        el.lastUserReplyBar.textContent = `あなたの返事：「${saved.lastReply}」`;
+        el.lastUserReplyBar.classList.remove('hidden');
+      } else {
+        el.lastUserReplyBar.classList.add('hidden');
+      }
+
+      let dialogue = '';
+      let badge = '';
+      if (chatStep === 1) {
+        dialogue = buildDynamicGenreQuestion(lib, draftBook.title);
+        badge = '2 / 6 ジャンル';
+      } else if (chatStep === 2) {
+        dialogue = buildDynamicEmotionQuestion(lib, genreObj.plainLabel || genreObj.label);
+        badge = '3 / 6 <ruby>読後<rt>どくご</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ち';
+      } else if (chatStep === 3) {
+        dialogue = buildDynamicQ1Question(lib, emoObj.plainLabel || emoObj.label);
+        badge = '4 / 6 はじめの<ruby>質問<rt>しつもん</rt></ruby>';
+      } else if (chatStep === 4) {
+        dialogue = buildDynamicQ2Question(lib, draftBook.q1, genreObj.q2Prompt);
+        badge = '5 / 6 なかの<ruby>質問<rt>しつもん</rt></ruby>';
+      } else {
+        chatStep = 5;
+        dialogue = buildDynamicQ3Question(lib, draftBook.q2);
+        badge = '6 / 6 おわりの<ruby>質問<rt>しつもん</rt></ruby>';
+      }
+
+      advanceDialogue(dialogue, badge, saved.lastReply || '');
+      renderStepInput();
+      return true;
     }
 
     function advanceDialogue(nextText, stepBadge, userReplyText = '') {
@@ -1436,15 +1520,79 @@
       }
     }
 
+    function finalizeBookRecord(finalAnswer) {
+      const lib = getActiveLibrarian();
+      draftBook.q3 = finalAnswer;
+
+      const essay = generateEssayDraft({
+        bookTitle: draftBook.title,
+        genre: draftBook.genre,
+        emotion: draftBook.emotion,
+        beginning: draftBook.q1,
+        middle: draftBook.q2,
+        ending: draftBook.q3
+      });
+
+      const newRecord = {
+        id: 'book_' + Date.now(),
+        bookTitle: draftBook.title,
+        author: draftBook.author,
+        isbn: draftBook.isbn,
+        genre: draftBook.genre,
+        emotion: draftBook.emotion,
+        beginning: draftBook.q1,
+        middle: draftBook.q2,
+        ending: draftBook.q3,
+        essayDraft: essay,
+        librarianId: lib.id,
+        librarianName: lib.name,
+        pinned: false,
+        readDate: new Date().toISOString()
+      };
+
+      books.unshift(newRecord);
+      lastSavedBookId = newRecord.id;
+      selectedShelfBookId = newRecord.id;
+      profile.points += 10;
+      profile.recordDraft = null;
+      saveState();
+      updateHeader();
+
+      chatStep = 6;
+      el.stageMoodTag.innerHTML = '✨ <ruby>記録完了<rt>きろくかんりょう</rt></ruby>（＋10 しおりpt）';
+      advanceDialogue(
+        `${buildDynamicCompleteText(lib, draftBook.title)}\n（＋10 しおりポイント ゲット！）`,
+        '<ruby>完了<rt>かんりょう</rt></ruby>',
+        finalAnswer
+      );
+      renderStepInput();
+      showToast('✨ 本棚に飾った＆10ptゲット！');
+    }
+
     function renderStepInput() {
       const lib = getActiveLibrarian();
       el.stepInputArea.innerHTML = '';
 
       if (chatStep === 0) {
-        el.stepProgressBadge.innerHTML = '1 / 5 <ruby>本<rt>ほん</rt></ruby>のタイトル';
+        el.stepProgressBadge.innerHTML = '1 / 6 <ruby>本<rt>ほん</rt></ruby>のタイトル';
+        const hasDraft = Boolean(profile.recordDraft && profile.recordDraft.draft && profile.recordDraft.draft.title);
+        const draftTitle = hasDraft ? escapeHTML(profile.recordDraft.draft.title) : '';
+
         el.stepInputArea.innerHTML = `
+          ${hasDraft ? `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#223932]/70 border border-[#549C89]/50 text-[11px] text-[#C8EFE3]">
+              <span class="truncate">🔖 <ruby>途中<rt>とちゅう</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>：『${draftTitle}』</span>
+              <button
+                type="button"
+                id="resumeDraftBtn"
+                class="shrink-0 font-black px-2.5 py-1 rounded-lg bg-[#3B826E] text-white"
+              >
+                <ruby>続<rt>つづ</rt></ruby>きから
+              </button>
+            </div>
+          ` : ''}
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[#F3C97B]"><ruby>本<rt>ほん</rt></ruby>のタイトルを 教えてね</span>
+            <span class="text-xs font-bold text-[#F3C97B]"><ruby>本<rt>ほん</rt></ruby>のタイトルを教えてね</span>
             <button
               type="button"
               id="startBarcodeBtn"
@@ -1456,13 +1604,15 @@
           <input
             type="text"
             id="bookTitleInput"
+            value="${escapeHTML(draftBook.title)}"
             placeholder="例：星の王子さま、ざんねんないきもの事典"
             class="w-full px-3 py-2 rounded-xl border border-[#F3C97B]/40 bg-black/50 text-sm font-bold text-[#FBF6EC] placeholder-[#8A7862] focus:outline-none focus:border-[#FFE7AD]"
           />
           <input
             type="text"
             id="bookAuthorInput"
-            placeholder="作者名（わからなければ 空欄でもOK）"
+            value="${escapeHTML(draftBook.author)}"
+            placeholder="作者名（わからなければ空欄でもOK）"
             class="w-full px-3 py-1.5 rounded-xl border border-white/15 bg-black/40 text-xs font-bold text-[#FBF6EC] placeholder-[#786754] focus:outline-none focus:border-[#F3C97B]"
           />
           <button
@@ -1474,18 +1624,26 @@
           </button>
         `;
 
+        if (hasDraft) {
+          document.getElementById('resumeDraftBtn').addEventListener('click', () => {
+            resumeSavedDraft();
+          });
+        }
+
         document.getElementById('startBarcodeBtn').addEventListener('click', openBarcodeScanner);
         document.getElementById('submitTitleBtn').addEventListener('click', () => {
           const titleVal = document.getElementById('bookTitleInput').value.trim();
           const authorVal = document.getElementById('bookAuthorInput').value.trim();
           if (!titleVal) {
-            showToast('本のタイトルを いれてね！');
+            showToast('本のタイトルをいれてね！');
             return;
           }
           draftBook.title = titleVal;
           draftBook.author = authorVal;
           chatStep = 1;
-          advanceDialogue(buildDynamicGenreQuestion(lib, titleVal), '2 / 5 ジャンル', `『${titleVal}』を読んだよ`);
+          const replyText = `『${titleVal}』を読んだよ`;
+          persistRecordDraft(replyText);
+          advanceDialogue(buildDynamicGenreQuestion(lib, titleVal), '2 / 6 ジャンル', replyText);
           renderStepInput();
         });
         return;
@@ -1502,7 +1660,10 @@
           btn.addEventListener('click', () => {
             draftBook.genre = g.id;
             chatStep = 2;
-            advanceDialogue(buildDynamicEmotionQuestion(lib, g.plainLabel || g.label), '3 / 5 <ruby>読後<rt>どくご</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ち', `${g.emoji} ${g.plainLabel || g.label}`);
+            const gPlain = g.plainLabel || stripRuby(g.label);
+            const replyText = `${g.emoji} ${gPlain}`;
+            persistRecordDraft(replyText);
+            advanceDialogue(buildDynamicEmotionQuestion(lib, gPlain), '3 / 6 <ruby>読後<rt>どくご</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ち', replyText);
             renderStepInput();
           });
           grid.appendChild(btn);
@@ -1522,7 +1683,10 @@
           btn.addEventListener('click', () => {
             draftBook.emotion = emo.id;
             chatStep = 3;
-            advanceDialogue(buildDynamicQ1Question(lib, emo.plainLabel || emo.label), '4 / 5 はじめの<ruby>質問<rt>しつもん</rt></ruby>', `${emo.emoji} ${emo.plainLabel || emo.label}`);
+            const ePlain = emo.plainLabel || stripRuby(emo.label);
+            const replyText = `${emo.emoji} ${ePlain}`;
+            persistRecordDraft(replyText);
+            advanceDialogue(buildDynamicQ1Question(lib, ePlain), '4 / 6 はじめの<ruby>質問<rt>しつもん</rt></ruby>', replyText);
             renderStepInput();
           });
           grid.appendChild(btn);
@@ -1535,15 +1699,19 @@
         const genreObj = GENRES.find((g) => g.id === draftBook.genre) || GENRES[0];
         let chips = [];
         let placeholder = '';
+        let initialVal = '';
         if (chatStep === 3) {
           chips = Q1_CHIPS;
           placeholder = 'ヒントを選ぶか、自分の言葉で書いてね';
+          initialVal = draftBook.q1;
         } else if (chatStep === 4) {
           chips = genreObj.q2Chips;
           placeholder = 'いちばん心に残った場面や発見を書こう';
+          initialVal = draftBook.q2;
         } else {
           chips = Q3_CHIPS;
           placeholder = '読み終わって思ったことや、やってみたいことを書こう';
+          initialVal = draftBook.q3;
         }
 
         el.stepInputArea.innerHTML = `
@@ -1553,7 +1721,7 @@
             rows="2"
             placeholder="${placeholder}"
             class="w-full px-3 py-2 rounded-xl border border-[#F3C97B]/40 bg-black/50 text-xs font-bold text-[#FBF6EC] placeholder-[#786754] focus:outline-none focus:border-[#FFE7AD]"
-          ></textarea>
+          >${escapeHTML(initialVal)}</textarea>
           <button
             type="button"
             id="submitStepAnswerBtn"
@@ -1588,60 +1756,26 @@
           if (chatStep === 3) {
             draftBook.q1 = ans;
             chatStep = 4;
-            advanceDialogue(buildDynamicQ2Question(lib, ans, genreObj.q2Prompt), '5 / 5 なかの<ruby>質問<rt>しつもん</rt></ruby>', ans);
+            persistRecordDraft(ans);
+            advanceDialogue(buildDynamicQ2Question(lib, ans, genreObj.q2Prompt), '5 / 6 なかの<ruby>質問<rt>しつもん</rt></ruby>', ans);
             renderStepInput();
           } else if (chatStep === 4) {
             draftBook.q2 = ans;
             chatStep = 5;
-            advanceDialogue(buildDynamicQ3Question(lib, ans), 'さいご おわりの<ruby>質問<rt>しつもん</rt></ruby>', ans);
+            persistRecordDraft(ans);
+            advanceDialogue(buildDynamicQ3Question(lib, ans), '6 / 6 おわりの<ruby>質問<rt>しつもん</rt></ruby>', ans);
             renderStepInput();
           } else if (chatStep === 5) {
-            draftBook.q3 = ans;
-            const essay = generateEssayDraft({
-              bookTitle: draftBook.title,
-              genre: draftBook.genre,
-              emotion: draftBook.emotion,
-              beginning: draftBook.q1,
-              middle: draftBook.q2,
-              ending: draftBook.q3
-            });
-            const newRecord = {
-              id: 'book_' + Date.now(),
-              bookTitle: draftBook.title,
-              author: draftBook.author,
-              isbn: draftBook.isbn,
-              genre: draftBook.genre,
-              emotion: draftBook.emotion,
-              beginning: draftBook.q1,
-              middle: draftBook.q2,
-              ending: draftBook.q3,
-              essayDraft: essay,
-              librarianId: lib.id,
-              librarianName: lib.name,
-              pinned: false,
-              readDate: new Date().toISOString()
-            };
-
-            books.unshift(newRecord);
-            selectedShelfBookId = newRecord.id;
-            profile.points += 10;
-            saveState();
-            updateHeader();
-
-            chatStep = 6;
-            el.stageMoodTag.textContent = '✨ 記録完了（＋10 しおりpt）';
-            advanceDialogue(`${buildDynamicCompleteText(lib, draftBook.title)}\n（＋10 しおりポイント ゲット！）`, '<ruby>完了<rt>かんりょう</rt></ruby>', ans);
-            renderStepInput();
-            showToast('✨ 本棚に飾った＆10ptゲット！');
+            finalizeBookRecord(ans);
           }
         });
         return;
       }
 
       if (chatStep === 6) {
-        const latestBook = books[0];
+        const latestBook = books.find((b) => b.id === lastSavedBookId) || books[0];
         el.stepInputArea.innerHTML = `
-          <div class="p-3 rounded-xl bg-black/50 border border-[#F3C97B]/35 text-xs leading-relaxed whitespace-pre-wrap text-[#FBF6EC] max-h-40 overflow-y-auto">${escapeHTML(latestBook ? latestBook.essayDraft : '')}</div>
+          <div class="p-3 rounded-xl bg-black/50 border border-[#F3C97B]/35 text-xs leading-relaxed whitespace-pre-line text-[#FBF6EC] max-h-40 overflow-y-auto">${escapeHTML(latestBook ? latestBook.essayDraft : '')}</div>
           <div class="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -1663,7 +1797,7 @@
             id="recordAnotherBookBtn"
             class="w-full py-2 rounded-xl bg-white/5 text-[#E5D5BE] font-bold text-xs"
           >
-            ＋ もう1さつ <ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す
+            ＋ もう1さつ<ruby>司書<rt>ししょ</rt></ruby>と<ruby>話<rt>はな</rt></ruby>す
           </button>
         `;
 
@@ -1671,7 +1805,7 @@
           if (latestBook) copyTextToClipboard(latestBook.essayDraft, '感想文の下書きをコピーしたよ！');
         });
         document.getElementById('goShelfAfterSaveBtn').addEventListener('click', () => switchView('shelf'));
-        document.getElementById('recordAnotherBookBtn').addEventListener('click', () => startConversation(false));
+        document.getElementById('recordAnotherBookBtn').addEventListener('click', () => startConversation(false, true));
       }
     }
 
@@ -1858,13 +1992,13 @@
       });
 
       document.getElementById('detailDeleteBookBtn').addEventListener('click', () => {
-        if (!confirm(`『${book.bookTitle}』の記録を けしますか？`)) return;
+        if (!confirm(`『${book.bookTitle}』の記録をけしますか？`)) return;
         books = books.filter((b) => b.id !== book.id);
         selectedShelfBookId = books.length > 0 ? books[0].id : null;
         saveState();
         updateHeader();
         renderBookshelf();
-        showToast('本の記録を けしました');
+        showToast('本の記録をけしました');
       });
     }
 
@@ -1933,10 +2067,10 @@
         return;
       }
       if (profile.points < cost) {
-        showToast(`しおりポイントが あと ${cost - profile.points} pt たりないよ！本を読んで貯めよう`);
+        showToast(`しおりポイントがあと ${cost - profile.points} pt たりないよ！本を読んで貯めよう`);
         return;
       }
-      if (!confirm(`${cost} pt つかって このアイテムを 解放しますか？`)) return;
+      if (!confirm(`${cost} pt つかってこのアイテムを解放しますか？`)) return;
       profile.points -= cost;
       profile.unlockedItems.push(itemId);
       applyFn();
@@ -1954,7 +2088,6 @@
 
       el.customPointDisplay.textContent = String(profile.points);
 
-      // 対象司書タブ
       const targets = [
         { id: 'osumi', name: 'おすみ' },
         { id: 'minerva', name: 'ミネルバ' },
@@ -1998,7 +2131,6 @@
         el.customSampleSpeech.textContent = `「${targetLib.greets[0].replace(/\n/g, '')}」`;
       }
 
-      // 選んだ司書の着せ替え＆小物
       el.customAccessoryGrid.innerHTML = '';
       wardrobeList.forEach((item) => {
         const unlocked = isUnlocked(item.id);
@@ -2024,7 +2156,6 @@
         el.customAccessoryGrid.appendChild(btn);
       });
 
-      // オリジナル司書の性格・語尾
       el.customPersonalityGrid.innerHTML = '';
       PERSONALITIES.forEach((per) => {
         const unlocked = isUnlocked(per.id);
@@ -2067,7 +2198,6 @@
         el.customEndingGrid.appendChild(btn);
       });
 
-      // 背景アイテム
       el.customDecorGrid.innerHTML = '';
       DECORS.forEach((dec) => {
         const unlocked = isUnlocked(dec.id);
@@ -2189,7 +2319,7 @@
     el.navShelfBtn.addEventListener('click', () => switchView('shelf'));
     el.navCustomBtn.addEventListener('click', () => switchView('custom'));
     el.goRecordFromShelfBtn.addEventListener('click', () => switchView('record'));
-    el.restartConversationBtn.addEventListener('click', () => startConversation(true));
+    el.restartConversationBtn.addEventListener('click', () => startConversation(true, true));
 
     el.customNameInput.addEventListener('input', () => {
       profile.custom.name = el.customNameInput.value;
@@ -2205,7 +2335,7 @@
       updateHeader();
       renderLibrarianSelector();
       switchView('record');
-      startConversation(true);
+      startConversation(true, false);
       showToast(`担当司書を「${getActiveLibrarian().name}」にしたよ！`);
     });
 
@@ -2295,7 +2425,7 @@
     updateHeader();
     renderLibrarianSelector();
     startSceneAnimation();
-    startConversation(true);
+    startConversation(true, false);
   </script>
 </body>
 </html>
