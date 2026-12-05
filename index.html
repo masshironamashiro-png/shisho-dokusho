@@ -177,6 +177,15 @@
       border-radius: 12px;
     }
 
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .record-disc-spinning {
+      animation: spinDisc 5.5s linear infinite;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -211,17 +220,25 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
+            id="quickBgmToggleBtn"
+            class="px-2 py-1 rounded-xl border border-[#F3C97B]/35 bg-white/5 text-[10px] font-bold text-[#FFE7AD] hover:bg-white/10 transition"
+            title="レコードBGMの 再生・停止"
+          >
+            💿 OFF
+          </button>
+          <button
+            type="button"
             id="toggleRubyBtn"
             class="px-2 py-1 rounded-xl border border-[#F3C97B]/35 bg-white/5 text-[10px] font-bold text-[#FFE7AD] hover:bg-white/10 transition"
             title="ふりがなの 表示・非表示を 切り替えます"
           >
             ルビ：ON
           </button>
-          <div class="bg-white/5 px-2.5 py-1 rounded-xl border border-[#F3C97B]/30 text-center">
+          <div class="bg-white/5 px-2 py-1 rounded-xl border border-[#F3C97B]/30 text-center">
             <div class="text-[9px] text-[#CBB89D] leading-none">しおりpt</div>
             <div id="headerPoints" class="text-xs font-black text-[#FFD27D] mt-0.5">0 pt</div>
           </div>
-          <div class="bg-white/5 px-2.5 py-1 rounded-xl border border-[#549C89]/40 text-center">
+          <div class="bg-white/5 px-2 py-1 rounded-xl border border-[#549C89]/40 text-center">
             <div class="text-[9px] text-[#BCE6DA] leading-none">よんだ<ruby>本<rt>ほん</rt></ruby></div>
             <div id="headerBookCount" class="text-xs font-black text-white mt-0.5">0 さつ</div>
           </div>
@@ -236,17 +253,26 @@
         <div id="librarianSelectorBar" class="grid grid-cols-4 gap-1.5"></div>
 
         <div class="novel-scene">
-          <div class="relative z-10 flex items-center justify-between px-3.5 pt-3">
-            <span id="stageMoodTag" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#FFE7AD] border border-[#F3C97B]/35 backdrop-blur-sm">
+          <div class="relative z-10 flex items-center justify-between gap-1.5 px-3.5 pt-3">
+            <span id="stageMoodTag" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#FFE7AD] border border-[#F3C97B]/35 backdrop-blur-sm truncate">
               🕯️ <ruby>司書<rt>ししょ</rt></ruby>が あなたを <ruby>待<rt>ま</rt></ruby>っています
             </span>
-            <button
-              type="button"
-              id="restartConversationBtn"
-              class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#E6D6BE] border border-white/15 hover:border-[#F3C97B]"
-            >
-              <ruby>最初<rt>さいしょ</rt></ruby>から<ruby>話<rt>はな</rt></ruby>す
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                id="smallTalkBtn"
+                class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#223932]/85 text-[#C8EFE3] border border-[#549C89]/60 hover:border-[#FFE7AD]"
+              >
+                💬 ちょっと<ruby>雑談<rt>ざつだん</rt></ruby>
+              </button>
+              <button
+                type="button"
+                id="restartConversationBtn"
+                class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/50 text-[#E6D6BE] border border-white/15 hover:border-[#F3C97B]"
+              >
+                <ruby>最初<rt>さいしょ</rt></ruby>から<ruby>話<rt>はな</rt></ruby>す
+              </button>
+            </div>
           </div>
 
           <div class="relative w-full h-[270px] flex items-end justify-center -mt-4">
@@ -285,7 +311,7 @@
         </div>
       </section>
 
-      <!-- ==================== 2. マイ本棚画面（蔵書棚シェルフ＋並び替え＋羊皮紙カード） ==================== -->
+      <!-- ==================== 2. マイ本棚画面（蔵書棚シェルフ＋並び替え＋コンパス＆しおり） ==================== -->
       <section id="viewBookshelf" class="hidden space-y-3">
         <div class="wooden-cabinet p-3 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -301,6 +327,9 @@
               📤 <ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>し
             </button>
           </div>
+
+          <!-- 読書コンパス（ジャンルひろがり表示） -->
+          <div id="readingCompassBox" class="bg-black/35 border border-[#F3C97B]/25 rounded-xl p-2.5 space-y-1.5"></div>
 
           <!-- 並び替えバー -->
           <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
@@ -349,22 +378,58 @@
         </div>
       </section>
 
-      <!-- ==================== 3. 全司書着せ替え＆模様替え画面 ==================== -->
+      <!-- ==================== 3. 着せ替え＆模様替え＆レコードBGM＆しおり画面 ==================== -->
       <section id="viewCustom" class="hidden space-y-3">
         <div class="antique-frame">
           <div class="antique-parchment p-4 space-y-4">
             <div class="flex items-center justify-between border-b border-[#8C6A43]/40 pb-2">
               <div>
                 <div class="text-[10px] font-bold text-[#6E4E2E] tracking-wider">SECRET ARCHIVE CUSTOMIZER</div>
-                <h2 class="font-black text-base text-[#2B1D12]">🕯️ <ruby>司書<rt>ししょ</rt></ruby>の<ruby>着<rt>き</rt></ruby>せ<ruby>替<rt>か</rt></ruby>え＆<ruby>模様替<rt>もようが</rt></ruby>え</h2>
+                <h2 class="font-black text-base text-[#2B1D12]">🕯️ <ruby>司書<rt>ししょ</rt></ruby>・<ruby>模様替<rt>もようが</rt></ruby>え・レコード</h2>
               </div>
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#2A1B11] text-[#FFE7AD] border border-[#F3C97B]/50">
                 しおり：<span id="customPointDisplay">0</span> pt
               </span>
             </div>
 
+            <!-- レコード盤クラシックBGMプレイヤー -->
+            <div class="parchment-inset p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div
+                    id="recordDiscVisual"
+                    class="w-11 h-11 rounded-full bg-[#19130F] border-2 border-[#B87B28] flex items-center justify-center text-base shadow shrink-0"
+                  >
+                    💿
+                  </div>
+                  <div>
+                    <div class="text-xs font-black text-[#2B1D12]">クラシック・レコード<ruby>棚<rt>だな</rt></ruby></div>
+                    <div id="nowPlayingLabel" class="text-[11px] font-bold text-[#5C3F24]"><ruby>停止中<rt>ていしちゅう</rt></ruby></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="toggleCrackleBtn"
+                    class="px-2 py-1.5 rounded-lg bg-[#2A1B11]/15 border border-[#8C6A43]/60 text-[10px] font-bold text-[#2B1D12]"
+                    title="レコードの プチプチ音の オン・オフ"
+                  >
+                    針音：ON
+                  </button>
+                  <button
+                    type="button"
+                    id="stopBgmBtn"
+                    class="px-2.5 py-1.5 rounded-lg bg-[#2A1B11] text-[#FFE7AD] text-[10px] font-bold"
+                  >
+                    ■ <ruby>止<rt>と</rt></ruby>める
+                  </button>
+                </div>
+              </div>
+              <div id="recordTrackGrid" class="grid grid-cols-1 gap-1.5 pt-1"></div>
+            </div>
+
             <!-- どの司書をコーディネートするか選ぶ -->
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 pt-1 border-t border-[#8C6A43]/35">
               <div class="text-xs font-black text-[#2B1D12]">🎭 コーディネートする<ruby>司書<rt>ししょ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</div>
               <div id="wardrobeTargetBar" class="grid grid-cols-4 gap-1.5"></div>
             </div>
@@ -446,6 +511,12 @@
             <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
               <div class="text-xs font-black text-[#2B1D12]">🏛️ <ruby>書庫<rt>しょこ</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>アイテム（1<ruby>枚絵<rt>まいえ</rt></ruby>に<ruby>飾<rt>かざ</rt></ruby>られるよ！）</div>
               <div id="customDecorGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <!-- 秘密のしおりコレクション -->
+            <div class="space-y-2 pt-2 border-t border-[#8C6A43]/35">
+              <div class="text-xs font-black text-[#2B1D12]">🔖 <ruby>秘密<rt>ひみつ</rt></ruby>のしおりコレクション</div>
+              <div id="bookmarkCollectionGrid" class="grid grid-cols-2 gap-2"></div>
             </div>
           </div>
         </div>
@@ -613,7 +684,91 @@
       '毎日の生活の中で学んだことを活かしてみたい'
     ];
 
-    // 司書ごとの着せ替え・小物カタログ
+    const SMALL_TALK_LINES = [
+      '本を長い時間よむときは、ときどき窓のそとや遠くを見て目を休ませると、また新鮮な気持ちでページを開けますよ。',
+      '同じ本でも、一年あとや気分のちがう日に読み返すと、前には気づかなかった言葉にハッとすることがありますよね。',
+      '感想文を書くときは、むずかしい言葉をかざるよりも「自分がどこで心が動いたか」をそのまま書くのがいちばん素敵です。',
+      '図鑑や歴史の本も、まるで知らない国へ旅するような気持ちで読むと、ひとつひとつの事実が物語みたいに輝きだしますよ。'
+    ];
+
+    // パブリックドメイン・クラシックを温かみのある音階配列（周波数Hz・拍数）でアレンジ
+    const RECORD_TRACKS = [
+      {
+        id: 'gymnopedie',
+        title: 'ジムノペディ 第1番',
+        composer: 'サティ（オルゴール風アレンジ）',
+        cost: 0,
+        tempoMs: 460,
+        notes: [
+          { f: 293.66, d: 2 }, { f: 369.99, d: 2 }, { f: 440.00, d: 2 },
+          { f: 493.88, d: 3 }, { f: 440.00, d: 1 }, { f: 369.99, d: 2 },
+          { f: 329.63, d: 2 }, { f: 392.00, d: 2 }, { f: 493.88, d: 2 },
+          { f: 587.33, d: 4 }, { f: 0, d: 2 }
+        ]
+      },
+      {
+        id: 'clair_de_lune',
+        title: '月の光',
+        composer: 'ドビュッシー（夜灯アレンジ）',
+        cost: 10,
+        tempoMs: 420,
+        notes: [
+          { f: 415.30, d: 2 }, { f: 369.99, d: 1 }, { f: 311.13, d: 2 },
+          { f: 369.99, d: 1 }, { f: 415.30, d: 2 }, { f: 493.88, d: 2 },
+          { f: 554.37, d: 2 }, { f: 493.88, d: 2 }, { f: 415.30, d: 4 },
+          { f: 0, d: 2 }
+        ]
+      },
+      {
+        id: 'air_g_string',
+        title: 'G線上のアリア',
+        composer: 'バッハ（静謐な弦楽風）',
+        cost: 20,
+        tempoMs: 440,
+        notes: [
+          { f: 392.00, d: 3 }, { f: 440.00, d: 1 }, { f: 493.88, d: 2 },
+          { f: 392.00, d: 2 }, { f: 587.33, d: 2 }, { f: 523.25, d: 2 },
+          { f: 493.88, d: 2 }, { f: 440.00, d: 2 }, { f: 392.00, d: 4 },
+          { f: 0, d: 2 }
+        ]
+      },
+      {
+        id: 'turkish_march',
+        title: 'トルコ行進曲',
+        composer: 'モーツァルト（軽快ステップ風）',
+        cost: 25,
+        tempoMs: 210,
+        notes: [
+          { f: 329.63, d: 1 }, { f: 293.66, d: 1 }, { f: 277.18, d: 1 }, { f: 293.66, d: 1 },
+          { f: 440.00, d: 2 }, { f: 0, d: 1 }, { f: 329.63, d: 1 },
+          { f: 293.66, d: 1 }, { f: 277.18, d: 1 }, { f: 293.66, d: 1 }, { f: 440.00, d: 2 },
+          { f: 329.63, d: 1 }, { f: 293.66, d: 1 }, { f: 277.18, d: 1 }, { f: 293.66, d: 1 },
+          { f: 369.99, d: 1 }, { f: 329.63, d: 1 }, { f: 293.66, d: 1 }, { f: 277.18, d: 1 },
+          { f: 293.66, d: 3 }, { f: 0, d: 2 }
+        ]
+      },
+      {
+        id: 'spring_vivaldi',
+        title: '四季「春」',
+        composer: 'ヴィヴァルディ（朝の光アレンジ）',
+        cost: 30,
+        tempoMs: 250,
+        notes: [
+          { f: 329.63, d: 1 }, { f: 415.30, d: 1 }, { f: 415.30, d: 1 }, { f: 415.30, d: 1 },
+          { f: 392.00, d: 1 }, { f: 329.63, d: 1 }, { f: 493.88, d: 2 },
+          { f: 440.00, d: 1 }, { f: 415.30, d: 1 }, { f: 329.63, d: 2 },
+          { f: 0, d: 2 }
+        ]
+      }
+    ];
+
+    const BOOKMARK_MEDALS = [
+      { id: 'first_book', icon: '🌱', title: 'はじまりのしおり', cond: '本を 1さつ 記録する', check: () => books.length >= 1 },
+      { id: 'three_books', icon: '🕯️', title: 'ともしびのしおり', cond: '本を 3さつ 記録する', check: () => books.length >= 3 },
+      { id: 'explorer', icon: '🧭', title: 'ジャンル探検家のしおり', cond: '3種類以上の ジャンルを読む', check: () => new Set(books.map((b) => b.genre)).size >= 3 },
+      { id: 'pinned_lover', icon: '🔖', title: 'お気に入りのしおり', cond: 'しおりを 挟んだ本をつくる', check: () => books.some((b) => b.pinned) }
+    ];
+
     const LIBRARIAN_WARDROBE = {
       osumi: [
         { id: 'osumi_default', label: 'いつもの執事姿', icon: '🎩', cost: 0 },
@@ -733,11 +888,13 @@
     let profile = {
       points: 0,
       rubyEnabled: true,
+      crackleEnabled: true,
       selectedLibrarian: 'osumi',
+      selectedTrackId: 'gymnopedie',
       unlockedItems: [
         'hot', 'robo', 'wan', 'none',
         'osumi_default', 'minerva_default', 'mashiro_default',
-        'robo_default', 'ribbon', 'none', 'fern'
+        'robo_default', 'ribbon', 'none', 'fern', 'gymnopedie'
       ],
       equippedByLibrarian: {
         osumi: 'osumi_default',
@@ -768,9 +925,17 @@
     let scannerStream = null;
     let scannerTimer = null;
 
+    // Web Audio レコードプレイヤー状態
+    let audioCtx = null;
+    let isPlayingBgm = false;
+    let bgmTimer = null;
+    let crackleTimer = null;
+    let noteCursor = 0;
+
     const el = {
       headerRankBadge: document.getElementById('headerRankBadge'),
       locationSubLabel: document.getElementById('locationSubLabel'),
+      quickBgmToggleBtn: document.getElementById('quickBgmToggleBtn'),
       toggleRubyBtn: document.getElementById('toggleRubyBtn'),
       headerPoints: document.getElementById('headerPoints'),
       headerBookCount: document.getElementById('headerBookCount'),
@@ -782,6 +947,7 @@
       navCustomBtn: document.getElementById('navCustomBtn'),
       librarianSelectorBar: document.getElementById('librarianSelectorBar'),
       stageMoodTag: document.getElementById('stageMoodTag'),
+      smallTalkBtn: document.getElementById('smallTalkBtn'),
       restartConversationBtn: document.getElementById('restartConversationBtn'),
       sceneCanvas: document.getElementById('sceneCanvas'),
       customUserImageOverlay: document.getElementById('customUserImageOverlay'),
@@ -790,6 +956,7 @@
       librarianDialogueText: document.getElementById('librarianDialogueText'),
       lastUserReplyBar: document.getElementById('lastUserReplyBar'),
       stepInputArea: document.getElementById('stepInputArea'),
+      readingCompassBox: document.getElementById('readingCompassBox'),
       openExportModalBtn: document.getElementById('openExportModalBtn'),
       shelfSortSelect: document.getElementById('shelfSortSelect'),
       shelfGenreFilter: document.getElementById('shelfGenreFilter'),
@@ -798,10 +965,14 @@
       selectedBookDetailCard: document.getElementById('selectedBookDetailCard'),
       shelfEmptyState: document.getElementById('shelfEmptyState'),
       goRecordFromShelfBtn: document.getElementById('goRecordFromShelfBtn'),
+      recordDiscVisual: document.getElementById('recordDiscVisual'),
+      nowPlayingLabel: document.getElementById('nowPlayingLabel'),
+      toggleCrackleBtn: document.getElementById('toggleCrackleBtn'),
+      stopBgmBtn: document.getElementById('stopBgmBtn'),
+      recordTrackGrid: document.getElementById('recordTrackGrid'),
       wardrobeTargetBar: document.getElementById('wardrobeTargetBar'),
       wardrobeTargetTitle: document.getElementById('wardrobeTargetTitle'),
       customPointDisplay: document.getElementById('customPointDisplay'),
-      customPreviewAvatar: document.getElementById('customPreviewAvatar'),
       customNameInputWrap: document.getElementById('customNameInputWrap'),
       customNameInput: document.getElementById('customNameInput'),
       customSummaryTags: document.getElementById('customSummaryTags'),
@@ -815,6 +986,7 @@
       customAccessoryGrid: document.getElementById('customAccessoryGrid'),
       customPersonalityGrid: document.getElementById('customPersonalityGrid'),
       customEndingGrid: document.getElementById('customEndingGrid'),
+      bookmarkCollectionGrid: document.getElementById('bookmarkCollectionGrid'),
       modalBackdrop: document.getElementById('modalBackdrop'),
       modalTitle: document.getElementById('modalTitle'),
       modalDescription: document.getElementById('modalDescription'),
@@ -849,9 +1021,6 @@
             },
             custom: { ...profile.custom, ...(parsed.custom || {}) }
           };
-          if (parsed.custom && parsed.custom.accessory && !parsed.equippedByLibrarian) {
-            profile.equippedByLibrarian.custom = parsed.custom.accessory;
-          }
         }
       } catch (e) {
         console.error(e);
@@ -887,7 +1056,134 @@
         .replace(/"/g, '&quot;');
     }
 
-    // 読んだ冊数による図書室の変化ステージ
+    // ==================== レコード盤クラシックBGM（Web Audio API） ====================
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playWarmNote(freq, durationSec) {
+      const ctx = ensureAudioContext();
+      if (!ctx || !freq || freq <= 0) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      // オルゴール・古時計のように丸く優しい音色
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      const overGain = ctx.createGain();
+      overGain.gain.setValueAtTime(0.015, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.12, durationSec * 0.92));
+
+      osc.connect(gain);
+      overtone.connect(overGain);
+      overGain.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + durationSec);
+      overtone.stop(now + durationSec);
+    }
+
+    function playRecordCrackle() {
+      if (!profile.crackleEnabled || !isPlayingBgm) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const bufferSize = Math.floor(ctx.sampleRate * 0.012);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 2400;
+
+      const gain = ctx.createGain();
+      gain.gain.value = 0.016;
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+    }
+
+    function stopRecordBgm() {
+      isPlayingBgm = false;
+      clearTimeout(bgmTimer);
+      clearInterval(crackleTimer);
+      updateBgmUi();
+    }
+
+    function startRecordBgm(trackId) {
+      const track = RECORD_TRACKS.find((t) => t.id === trackId) || RECORD_TRACKS[0];
+      profile.selectedTrackId = track.id;
+      saveState();
+
+      clearTimeout(bgmTimer);
+      clearInterval(crackleTimer);
+      isPlayingBgm = true;
+      noteCursor = 0;
+      ensureAudioContext();
+      updateBgmUi();
+
+      if (profile.crackleEnabled) {
+        crackleTimer = setInterval(playRecordCrackle, 220);
+      }
+
+      const scheduleNextNote = () => {
+        if (!isPlayingBgm) return;
+        const item = track.notes[noteCursor % track.notes.length];
+        const stepMs = track.tempoMs * (item.d || 1);
+        playWarmNote(item.f, stepMs / 1000);
+        noteCursor += 1;
+        bgmTimer = setTimeout(scheduleNextNote, stepMs);
+      };
+
+      scheduleNextNote();
+    }
+
+    function updateBgmUi() {
+      const track = RECORD_TRACKS.find((t) => t.id === profile.selectedTrackId) || RECORD_TRACKS[0];
+      el.quickBgmToggleBtn.textContent = isPlayingBgm ? '💿 再生中' : '💿 OFF';
+      el.toggleCrackleBtn.textContent = profile.crackleEnabled ? '針音：ON' : '針音：OFF';
+
+      if (el.recordDiscVisual) {
+        el.recordDiscVisual.classList.toggle('record-disc-spinning', isPlayingBgm);
+      }
+      if (el.nowPlayingLabel) {
+        el.nowPlayingLabel.textContent = isPlayingBgm
+          ? `再生中：${track.title}（${track.composer}）`
+          : `停止中（えらんだ盤：${track.title}）`;
+      }
+      if (!el.viewCustom.classList.contains('hidden')) {
+        renderRecordShelf();
+      }
+    }
+
+    // ==================== 読んだ冊数による図書室の変化 ====================
     function getLibraryStage(count) {
       if (count >= 30) {
         return { level: 4, place: '場所：星降る大書庫（常連の聖域）', sparkCount: 28, extraLamp: true };
@@ -1025,7 +1321,6 @@
         }
       });
 
-      // 読んだ冊数が増えると中央の灯りが広がり、上の飾り棚に黄金の本が増える
       const glowBoost = 0.14 + stage.level * 0.04;
       for (let ly = 10; ly < 145; ly += 2) {
         const spread = Math.max(10, 38 + stage.level * 4 - Math.abs(ly - 65) * 0.28);
@@ -1287,7 +1582,7 @@
       el.librarianDialogueText.textContent = fullDialogueText;
     });
 
-    // ==================== 動的会話生成 ====================
+    // ==================== 動的会話生成＆気まぐれ雑談 ====================
     function buildDynamicGenreQuestion(lib, title) {
       if (lib.id === 'osumi') return `『${title}』でございますね。素敵な響きでございます。\nこのご本は、どの「ジャンル」に近いでしょうか？`;
       if (lib.id === 'minerva') return `『${title}』じゃな。ふむふむ、良い本と向き合ったようじゃ。\nこの本は、どの「ジャンル」の本じゃったかのう？`;
@@ -1332,6 +1627,17 @@
       return `『${title}』の記録、大成功${lib.endingSuffix} ${lib.done}${lib.endingSuffix}`;
     }
 
+    function triggerSmallTalk() {
+      const lib = getActiveLibrarian();
+      const line = pickRandom(SMALL_TALK_LINES);
+      const suffix = lib.endingSuffix || '';
+      const talkText = lib.id === 'custom'
+        ? `ちょっとひとやすみ${suffix}\n${line}${suffix}`
+        : `ちょっと雑談でございますね。\n${line}`;
+      el.stageMoodTag.textContent = `💬 ${lib.name}と ひとやすみ雑談`;
+      typeDialogue(talkText);
+    }
+
     function generateEssayDraft(book) {
       const genreObj = GENRES.find((g) => g.id === book.genre) || GENRES[0];
       const emoObj = EMOTIONS.find((e) => e.id === book.emotion) || EMOTIONS[0];
@@ -1367,6 +1673,7 @@
       el.navCustomBtn.className = viewName === 'custom' ? activeBtn : inactiveBtn;
 
       if (viewName === 'shelf') {
+        renderReadingCompass();
         renderShelfFilters();
         renderBookshelf();
       } else if (viewName === 'custom') {
@@ -1675,7 +1982,31 @@
       }
     }
 
-    // ==================== マイ本棚（並び替え＋棚板＋背表紙＋羊皮紙カード） ====================
+    // ==================== 読書コンパス＆マイ本棚 ====================
+    function renderReadingCompass() {
+      const counts = {};
+      GENRES.forEach((g) => { counts[g.id] = 0; });
+      books.forEach((b) => {
+        if (counts[b.genre] !== undefined) counts[b.genre] += 1;
+      });
+      const visitedCount = GENRES.filter((g) => counts[g.id] > 0).length;
+
+      el.readingCompassBox.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] font-bold text-[#FFE7AD]">
+          <span>🧭 <ruby>読書<rt>どくしょ</rt></ruby>コンパス（${visitedCount} / ${GENRES.length} ジャンル<ruby>踏破<rt>とうは</rt></ruby>）</span>
+          <span class="text-[10px] text-[#CBB89D]"><ruby>全<rt>ぜん</rt></ruby>${books.length}さつ</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          ${GENRES.map((g) => {
+            const c = counts[g.id];
+            return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+              c > 0 ? 'bg-[#223932] text-[#C8EFE3] border-[#549C89]' : 'bg-white/5 text-[#8A7862] border-white/10'
+            }">${g.emoji} ${g.plainLabel}：${c}</span>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
     function renderShelfFilters() {
       el.shelfGenreFilter.innerHTML = '';
       const allG = document.createElement('button');
@@ -1863,6 +2194,7 @@
         selectedShelfBookId = books.length > 0 ? books[0].id : null;
         saveState();
         updateHeader();
+        renderReadingCompass();
         renderBookshelf();
         showToast('本の記録を けしました');
       });
@@ -1918,7 +2250,7 @@
       renderBookDetailCard(activeBook);
     }
 
-    // ==================== 全司書着せ替え＆模様替え ====================
+    // ==================== 模様替え・レコード棚・着せ替え・しおりコレクション ====================
     function isUnlocked(itemId) {
       return profile.unlockedItems.includes(itemId);
     }
@@ -1947,14 +2279,63 @@
       showToast('✨ 新しいアイテムを解放したよ！');
     }
 
+    function renderRecordShelf() {
+      el.recordTrackGrid.innerHTML = '';
+      RECORD_TRACKS.forEach((tr) => {
+        const unlocked = isUnlocked(tr.id);
+        const active = profile.selectedTrackId === tr.id && isPlayingBgm;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center justify-between px-3 py-2 rounded-xl border text-left text-xs font-bold transition ${
+          active ? 'bg-[#223932] border-[#549C89] text-[#C8EFE3]' : unlocked ? 'bg-[#F7EEDB] border-[#8C6A43] text-[#2B1D12]' : 'bg-[#CBB388]/60 border-[#8C6A43]/60 text-[#5C3F24]'
+        }`;
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="truncate">💿 ${tr.title}</div>
+            <div class="text-[10px] opacity-75 truncate">${tr.composer}</div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-black/15 shrink-0 ml-2">${unlocked ? (active ? '再生中' : '▶ 再生') : `🔒${tr.cost}pt`}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (!unlocked) {
+            unlockOrSelect(tr.id, tr.cost, () => {
+              profile.selectedTrackId = tr.id;
+            });
+            if (isUnlocked(tr.id)) startRecordBgm(tr.id);
+            return;
+          }
+          startRecordBgm(tr.id);
+        });
+        el.recordTrackGrid.appendChild(btn);
+      });
+    }
+
+    function renderBookmarkCollection() {
+      el.bookmarkCollectionGrid.innerHTML = '';
+      BOOKMARK_MEDALS.forEach((m) => {
+        const got = m.check();
+        const card = document.createElement('div');
+        card.className = `p-2.5 rounded-xl border text-xs ${
+          got ? 'bg-[#F7EEDB] border-[#B87B28] text-[#2B1D12]' : 'bg-[#CBB388]/50 border-[#8C6A43]/40 text-[#6E5438]'
+        }`;
+        card.innerHTML = `
+          <div class="font-black">${got ? m.icon : '🔒'} ${m.title}</div>
+          <div class="text-[10px] mt-0.5 opacity-85">${m.cond}</div>
+        `;
+        el.bookmarkCollectionGrid.appendChild(card);
+      });
+    }
+
     function renderCustomRoom() {
+      renderRecordShelf();
+      renderBookmarkCollection();
+
       const targetLib = getLibrarianById(wardrobeTargetId);
       const eqItem = getEquippedItem(wardrobeTargetId);
       const wardrobeList = LIBRARIAN_WARDROBE[wardrobeTargetId] || LIBRARIAN_WARDROBE.custom;
 
       el.customPointDisplay.textContent = String(profile.points);
 
-      // 対象司書タブ
       const targets = [
         { id: 'osumi', name: 'おすみ' },
         { id: 'minerva', name: 'ミネルバ' },
@@ -1998,7 +2379,6 @@
         el.customSampleSpeech.textContent = `「${targetLib.greets[0].replace(/\n/g, '')}」`;
       }
 
-      // 選んだ司書の着せ替え＆小物
       el.customAccessoryGrid.innerHTML = '';
       wardrobeList.forEach((item) => {
         const unlocked = isUnlocked(item.id);
@@ -2024,7 +2404,6 @@
         el.customAccessoryGrid.appendChild(btn);
       });
 
-      // オリジナル司書の性格・語尾
       el.customPersonalityGrid.innerHTML = '';
       PERSONALITIES.forEach((per) => {
         const unlocked = isUnlocked(per.id);
@@ -2067,7 +2446,6 @@
         el.customEndingGrid.appendChild(btn);
       });
 
-      // 背景アイテム
       el.customDecorGrid.innerHTML = '';
       DECORS.forEach((dec) => {
         const unlocked = isUnlocked(dec.id);
@@ -2173,6 +2551,34 @@
     }
 
     // ==================== イベント登録 ====================
+    el.quickBgmToggleBtn.addEventListener('click', () => {
+      if (isPlayingBgm) {
+        stopRecordBgm();
+        showToast('レコードを止めました');
+      } else {
+        startRecordBgm(profile.selectedTrackId || 'gymnopedie');
+        showToast('💿 レコードのクラシックBGMを流したよ！');
+      }
+    });
+
+    el.toggleCrackleBtn.addEventListener('click', () => {
+      profile.crackleEnabled = !profile.crackleEnabled;
+      saveState();
+      if (isPlayingBgm) {
+        clearInterval(crackleTimer);
+        if (profile.crackleEnabled) crackleTimer = setInterval(playRecordCrackle, 220);
+      }
+      updateBgmUi();
+      showToast(profile.crackleEnabled ? '針のプチプチ音をONにしたよ' : '針音をOFFにしたよ');
+    });
+
+    el.stopBgmBtn.addEventListener('click', () => {
+      stopRecordBgm();
+      showToast('レコードを止めました');
+    });
+
+    el.smallTalkBtn.addEventListener('click', triggerSmallTalk);
+
     el.toggleRubyBtn.addEventListener('click', () => {
       profile.rubyEnabled = !profile.rubyEnabled;
       applyRubyMode();
@@ -2293,6 +2699,7 @@
     loadState();
     applyRubyMode();
     updateHeader();
+    updateBgmUi();
     renderLibrarianSelector();
     startSceneAnimation();
     startConversation(true);
